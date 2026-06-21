@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Prasanna Ghimire</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f1117;
+  --soft: #4b5163;
+  --mute: #9399a8;
+  --line: #e4e6ed;
+  --bg: #f8f8f6;
+  --white: #ffffff;
+  --accent: #1b4f72;
+  --accent2: #2e7d4f;
+  --accent3: #c0392b;
+  --sky: #e8f1f9;
+  --sage: #e6f2ec;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(248,248,246,0.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:56px}
+.nav-name{font-family:var(--serif);font-size:0.92rem;font-weight:400;color:var(--ink);text-decoration:none;letter-spacing:0.01em}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--soft);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+
+/* HERO — full viewport */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.hero-left{padding:120px 4rem 80px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line)}
+.hero-right{background:var(--accent);display:flex;flex-direction:column;justify-content:flex-end;padding:4rem;position:relative;overflow:hidden}
+.hero-right::before{content:'';position:absolute;top:-120px;right:-120px;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,0.04);pointer-events:none}
+.hero-right::after{content:'';position:absolute;bottom:-80px;left:-60px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,0.03);pointer-events:none}
+
+.hero-tag{font-size:0.68rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem}
+.hero h1{font-family:var(--serif);font-size:clamp(3rem,5vw,5rem);font-weight:300;line-height:1.05;color:var(--ink);margin-bottom:1.8rem}
+.hero h1 span{font-style:italic;display:block}
+.hero-desc{font-size:1rem;color:var(--soft);max-width:480px;line-height:1.8;margin-bottom:2.5rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.65rem 1.4rem;border-radius:3px;font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;transition:all 0.2s;cursor:pointer;border:none}
+.btn-primary{background:var(--accent);color:white}
+.btn-primary:hover{background:#0f3451}
+.btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn-outline:hover{background:var(--ink);color:white}
+
+/* Hero right panel */
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:rgba(255,255,255,0.15);border-top:1px solid rgba(255,255,255,0.15);margin-top:auto}
+.hero-stat{background:rgba(255,255,255,0.04);padding:1.5rem;transition:background 0.2s}
+.hero-stat:hover{background:rgba(255,255,255,0.08)}
+.hero-stat-n{font-family:var(--serif);font-size:2.4rem;font-weight:300;color:white;line-height:1}
+.hero-stat-l{font-size:0.7rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:0.3rem}
+
+.hero-right-top{padding-bottom:3rem}
+.hero-quote{font-family:var(--serif);font-size:1.55rem;font-weight:300;color:white;line-height:1.5;font-style:italic;margin-bottom:2rem}
+.hero-affiliations{display:flex;flex-direction:column;gap:0.6rem}
+.hero-affil-item{font-size:0.8rem;color:rgba(255,255,255,0.65);display:flex;align-items:center;gap:0.6rem}
+.hero-affil-item::before{content:'';width:20px;height:1px;background:rgba(255,255,255,0.3);flex-shrink:0}
+
+/* SCROLLING TICKER */
+.ticker-wrap{background:var(--ink);overflow:hidden;padding:0.8rem 0;border-top:0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.ticker{display:flex;gap:0;animation:tick 40s linear infinite;white-space:nowrap}
+.ticker-item{font-size:0.72rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.45);padding:0 2.5rem}
+.ticker-item span{color:rgba(255,255,255,0.15);margin-right:2.5rem}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ABOUT / INTERESTS */
+.about-grid{display:grid;grid-template-columns:2fr 1fr;gap:0;border-bottom:1px solid var(--line)}
+.about-left{padding:5rem 4rem;border-right:1px solid var(--line)}
+.about-right{padding:5rem 3rem;background:var(--white)}
+.section-label{font-size:0.68rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--mute);margin-bottom:0.8rem}
+.section-title{font-family:var(--serif);font-size:2rem;font-weight:300;color:var(--ink);margin-bottom:1.5rem;line-height:1.2}
+.about-para{font-size:0.95rem;color:var(--soft);line-height:1.85;margin-bottom:1.2rem}
+.interest-chips{display:flex;flex-direction:column;gap:0.6rem;margin-top:1.2rem}
+.chip{font-size:0.78rem;font-weight:500;padding:0.45rem 0.9rem;border-radius:2px;display:flex;align-items:center;gap:0.5rem}
+.chip-blue{background:var(--sky);color:var(--accent)}
+.chip-green{background:var(--sage);color:var(--accent2)}
+.chip-red{background:#fdf0ef;color:var(--accent3)}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.chip-blue::before{background:var(--accent)}
+.chip-green::before{background:var(--accent2)}
+.chip-red::before{background:var(--accent3)}
+
+/* SOCIAL LINKS */
+.social-row{display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1.8rem}
+.social-link{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:0.4rem 0.9rem;border:1px solid var(--line);border-radius:2px;color:var(--soft);text-decoration:none;background:var(--white);transition:all 0.2s}
+.social-link:hover{border-color:var(--accent);color:var(--accent);background:var(--sky)}
+
+/* EXPERIENCE */
+.exp-section{display:grid;grid-template-columns:280px 1fr}
+.exp-nav{padding:4rem 2.5rem 4rem 4rem;border-right:1px solid var(--line);position:sticky;top:56px;height:fit-content;background:var(--bg)}
+.exp-nav-title{font-family:var(--serif);font-size:1.5rem;font-weight:300;color:var(--ink);margin-bottom:2rem}
+.exp-nav-list{list-style:none;display:flex;flex-direction:column;gap:0}
+.exp-nav-item a{display:block;font-size:0.78rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--mute);text-decoration:none;padding:0.6rem 0;border-bottom:1px solid var(--line);transition:color 0.2s}
+.exp-nav-item a:hover{color:var(--accent)}
+.exp-content{padding:4rem}
+
+/* Timeline */
+.timeline{display:flex;flex-direction:column}
+.tl-block{padding:2rem 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;gap:2rem}
+.tl-block:last-child{border-bottom:none}
+.tl-date{font-size:0.78rem;color:var(--mute);font-weight:500;padding-top:0.2rem;line-height:1.4}
+.tl-role{font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:0.25rem}
+.tl-org{font-size:0.88rem;color:var(--soft);margin-bottom:0.5rem}
+.tl-detail{font-size:0.82rem;color:var(--mute);line-height:1.6}
+.tl-badge{display:inline-block;font-size:0.68rem;font-weight:600;letter-spacing:0.08em;padding:0.2rem 0.6rem;border-radius:2px;margin-top:0.5rem}
+.badge-blue{background:var(--sky);color:var(--accent)}
+.badge-green{background:var(--sage);color:var(--accent2)}
+
+/* Subsection header */
+.sub-head{margin:2.5rem 0 1rem;display:flex;align-items:center;gap:1rem}
+.sub-head-line{flex:1;height:1px;background:var(--line)}
+.sub-head-label{font-size:0.68rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+
+/* Education */
+.edu-table{width:100%;border-collapse:collapse}
+.edu-table th{font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--mute);padding:0.5rem 0.8rem;text-align:left;border-bottom:1px solid var(--line)}
+.edu-table td{font-size:0.85rem;color:var(--soft);padding:0.8rem 0.8rem;border-bottom:1px solid var(--line);vertical-align:top}
+.edu-table td:first-child{font-weight:600;color:var(--ink);width:80px}
+.edu-table tr:last-child td{border-bottom:none}
+.grade-pill{display:inline-block;font-size:0.7rem;font-weight:600;padding:0.15rem 0.5rem;border-radius:20px;background:var(--sky);color:var(--accent)}
+
+/* Publications */
+.pub-section{background:var(--white);border-top:1px solid var(--line)}
+.pub-inner{padding:5rem 4rem;max-width:1100px;margin:0 auto}
+.pub-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem}
+.pub-filters{display:flex;gap:0.5rem}
+.pub-filter{font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:0.35rem 0.9rem;border:1px solid var(--line);border-radius:2px;background:transparent;cursor:pointer;color:var(--mute);transition:all 0.2s}
+.pub-filter.active,.pub-filter:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.pub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.pub-card{background:var(--white);padding:1.5rem;transition:background 0.2s}
+.pub-card:hover{background:var(--bg)}
+.pub-year{font-size:0.68rem;font-weight:700;letter-spacing:0.1em;color:var(--accent);margin-bottom:0.5rem}
+.pub-title{font-size:0.88rem;font-weight:600;color:var(--ink);margin-bottom:0.5rem;line-height:1.4}
+.pub-journal{font-size:0.8rem;color:var(--soft);font-style:italic}
+.pub-more{text-align:center;padding:2rem 0;border-top:1px solid var(--line);margin-top:0}
+.pub-more-btn{font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);background:none;border:1.5px solid var(--accent);padding:0.7rem 2rem;border-radius:2px;cursor:pointer;transition:all 0.2s}
+.pub-more-btn:hover{background:var(--accent);color:white}
+
+/* Awards */
+.awards-section{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.awards-left{padding:5rem 4rem;border-right:1px solid var(--line)}
+.awards-right{padding:5rem 4rem;background:var(--white)}
+.award-item{display:flex;gap:1.2rem;padding:1.2rem 0;border-bottom:1px solid var(--line)}
+.award-item:last-child{border-bottom:none}
+.award-icon{width:36px;height:36px;border-radius:50%;background:var(--sky);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.85rem;color:var(--accent);font-weight:700}
+.award-text{font-size:0.85rem;color:var(--soft);line-height:1.6}
+.award-text strong{color:var(--ink);display:block;margin-bottom:0.2rem;font-weight:600}
+
+/* Certs */
+.cert-list{display:flex;flex-direction:column;gap:0}
+.cert-item{display:grid;grid-template-columns:90px 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);align-items:start}
+.cert-item:last-child{border-bottom:none}
+.cert-yr{font-size:0.75rem;font-weight:600;color:var(--mute);padding-top:0.1rem}
+.cert-body{}
+.cert-name{font-size:0.85rem;font-weight:600;color:var(--ink);margin-bottom:0.15rem}
+.cert-issuer{font-size:0.78rem;color:var(--soft)}
+
+/* Blog / writing */
+.blog-section{border-top:1px solid var(--line);background:var(--ink)}
+.blog-inner{padding:5rem 4rem}
+.blog-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem}
+.blog-title{font-family:var(--serif);font-size:2rem;font-weight:300;color:white}
+.blog-link{font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.45);text-decoration:none;transition:color 0.2s}
+.blog-link:hover{color:white}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.1)}
+.blog-card{background:var(--ink);padding:2rem;cursor:pointer;transition:background 0.25s;text-decoration:none;display:block}
+.blog-card:hover{background:#1a2535}
+.blog-tag{font-size:0.65rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.8rem}
+.blog-card-title{font-family:var(--serif);font-size:1.05rem;font-weight:300;color:white;line-height:1.45;margin-bottom:1rem}
+.blog-card-date{font-size:0.72rem;color:rgba(255,255,255,0.3)}
+.blog-arrow{float:right;font-size:1rem;color:rgba(255,255,255,0.2);transition:color 0.2s}
+.blog-card:hover .blog-arrow{color:white}
+
+/* Memberships */
+.memberships-section{padding:5rem 4rem;border-top:1px solid var(--line);background:var(--white)}
+.mem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2rem}
+.mem-card{background:var(--white);padding:1.2rem 1.4rem;font-size:0.82rem;font-weight:500;color:var(--soft);line-height:1.4}
+.mem-card:hover{background:var(--bg)}
+
+/* Service */
+.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.service-left{padding:5rem 4rem;border-right:1px solid var(--line)}
+.service-right{padding:5rem 4rem}
+.service-item{display:flex;gap:1rem;padding:0.9rem 0;border-bottom:1px solid var(--line)}
+.service-item:last-child{border-bottom:none}
+.service-role{font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);width:90px;flex-shrink:0;padding-top:0.1rem}
+.service-text{font-size:0.85rem;color:var(--soft);line-height:1.55}
+.service-text strong{color:var(--ink);font-weight:500}
+
+/* Footer */
+footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.05);padding:4rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:4rem;margin-bottom:3rem}
+.footer-brand{font-family:var(--serif);font-size:1.5rem;font-weight:300;color:white;margin-bottom:0.8rem}
+.footer-sub{font-size:0.82rem;color:rgba(255,255,255,0.4);line-height:1.7}
+.footer-col-title{font-size:0.68rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:1rem}
+.footer-col-links{display:flex;flex-direction:column;gap:0.5rem}
+.footer-col-links a{font-size:0.82rem;color:rgba(255,255,255,0.45);text-decoration:none;transition:color 0.2s}
+.footer-col-links a:hover{color:white}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.07);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:0.75rem;color:rgba(255,255,255,0.25)}
+
+/* ORCID box */
+.orcid-box{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.78rem;font-weight:500;color:var(--soft);background:var(--sky);padding:0.45rem 0.9rem;border-radius:2px;text-decoration:none;margin-top:1rem;transition:all 0.2s}
+.orcid-box:hover{background:var(--accent);color:white}
+.orcid-dot{width:16px;height:16px;border-radius:50%;background:#A6CE39;display:inline-flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:900;color:white;flex-shrink:0}
+
+/* Responsive */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-right{min-height:300px}
+  .hero-left{padding:100px 2rem 3rem;border-right:none;border-bottom:1px solid var(--line)}
+  nav{padding:0 1.2rem}
+  .nav-links{display:none}
+  .about-grid,.exp-section,.awards-section,.service-grid,.footer-grid{grid-template-columns:1fr}
+  .about-left,.exp-nav,.awards-left,.service-left{border-right:none;border-bottom:1px solid var(--line)}
+  .exp-nav{position:static;padding:2rem}
+  .exp-content,.about-left,.about-right,.awards-left,.awards-right,.service-left,.service-right{padding:3rem 1.5rem}
+  .pub-inner,.blog-inner,.memberships-section,.footer{padding:3rem 1.5rem}
+  .blog-grid{grid-template-columns:1fr}
+  .tl-block{grid-template-columns:1fr;gap:0.3rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-name" href="#">Dr. Prasanna Ghimire</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#publications">Research</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Radiologist · Associate Professor · Researcher · Writer</p>
+    <h1>Dr. Prasanna <span>Ghimire</span></h1>
+    <p class="hero-desc">
+      Specialist in Radiodiagnosis and Nuclear Medicine with 20+ years of clinical, academic, and research experience spanning Nepal, China, and South Korea. Passionate about environmental health, climate change, and rural development.
+    </p>
+    <div class="hero-actions">
+      <a href="mailto:drprasannaghimire@gmail.com" class="btn btn-primary">Get in touch</a>
+      <a href="#publications" class="btn btn-outline">View research</a>
+    </div>
+    <div class="social-row">
+      <a href="https://orcid.org/0000-0002-9263-3432" target="_blank" class="orcid-box">
+        <span class="orcid-dot">iD</span> ORCID
+      </a>
+      <a href="https://scholar.google.com/citations?user=JuO501gAAAAJ&sortby=pubdate" target="_blank" class="social-link">Scholar</a>
+      <a href="https://www.linkedin.com/in/prasanna-ghimire-50ab5820/" target="_blank" class="social-link">LinkedIn</a>
+      <a href="http://drprasannaghimire.wordpress.com/" target="_blank" class="social-link">Blog</a>
+      <a href="http://youtube.com/user/Drprasannaghimire" target="_blank" class="social-link">YouTube</a>
+      <a href="http://twitter.com/prasannaghimire" target="_blank" class="social-link">Twitter</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-top">
+      <p class="hero-quote">"Bridging radiology, public health, and environmental science in the Himalayan context."</p>
+      <div class="hero-affiliations">
+        <span class="hero-affil-item">Nepalgunj Medical College & Teaching Hospital</span>
+        <span class="hero-affil-item">Kathmandu University — Associate Professor</span>
+        <span class="hero-affil-item">Editor, Nepalese Journal of Radiology</span>
+        <span class="hero-affil-item">Member, Institutional Review Board (2023–)</span>
+        <span class="hero-affil-item">European Society of Radiology · RSNA</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-n">50+</div>
+        <div class="hero-stat-l">Publications</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-n">20+</div>
+        <div class="hero-stat-l">Years clinical</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-n">7</div>
+        <div class="hero-stat-l">MD graduates supervised</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-n">5</div>
+        <div class="hero-stat-l">Languages</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">Radiodiagnosis <span>·</span></span>
+    <span class="ticker-item">Nuclear Medicine <span>·</span></span>
+    <span class="ticker-item">Musculoskeletal Radiology <span>·</span></span>
+    <span class="ticker-item">Ultrasonography <span>·</span></span>
+    <span class="ticker-item">Environmental Health <span>·</span></span>
+    <span class="ticker-item">Climate Change & Health <span>·</span></span>
+    <span class="ticker-item">Rural Development <span>·</span></span>
+    <span class="ticker-item">Occupational Health <span>·</span></span>
+    <span class="ticker-item">AI in Healthcare <span>·</span></span>
+    <span class="ticker-item">CT &amp; MRI <span>·</span></span>
+    <span class="ticker-item">Nepal Health Research <span>·</span></span>
+    <span class="ticker-item">Radiodiagnosis <span>·</span></span>
+    <span class="ticker-item">Nuclear Medicine <span>·</span></span>
+    <span class="ticker-item">Musculoskeletal Radiology <span>·</span></span>
+    <span class="ticker-item">Ultrasonography <span>·</span></span>
+    <span class="ticker-item">Environmental Health <span>·</span></span>
+    <span class="ticker-item">Climate Change & Health <span>·</span></span>
+    <span class="ticker-item">Rural Development <span>·</span></span>
+    <span class="ticker-item">Occupational Health <span>·</span></span>
+    <span class="ticker-item">AI in Healthcare <span>·</span></span>
+    <span class="ticker-item">CT &amp; MRI <span>·</span></span>
+    <span class="ticker-item">Nepal Health Research <span>·</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-grid" id="about">
+  <div class="about-left">
+    <p class="section-label">About</p>
+    <h2 class="section-title">Clinician. Educator.<br>Researcher. Writer.</h2>
+    <p class="about-para">Dr. Prasanna Ghimire is an Associate Professor and Consultant Radiologist at Nepalgunj Medical College and Teaching Hospital, affiliated with Kathmandu University. He holds a Master's degree in Radiodiagnosis and Nuclear Medicine from Wuhan University, China, earned on a Government of Nepal scholarship.</p>
+    <p class="about-para">Beyond the radiology department, he is a prolific researcher whose work spans gastrointestinal imaging, musculoskeletal ultrasound, neuroimaging, and increasingly, the intersections of environmental health, climate change, and public health in Nepal. His blog <em>Prasun's Words</em> reflects a wide-ranging intellectual curiosity — from soil pollution policy to rural economics.</p>
+    <p class="about-para">He has trained at Samsung Medical Center in South Korea, received an International Grant Award at the Korean Society of Ultrasound in Medicine, and serves on the editorial board of the Nepalese Journal of Radiology. He speaks English, Nepali, Hindi, French, and Chinese.</p>
+    <p class="about-para"><strong>Location:</strong> Nepalgunj Medical College, Kohalpur-11, Banke 21904, Nepal<br>
+    <strong>Email:</strong> <a href="mailto:drprasannaghimire@gmail.com" style="color:var(--accent)">drprasannaghimire@gmail.com</a></p>
+  </div>
+  <div class="about-right">
+    <p class="section-label">Research interests</p>
+    <div class="interest-chips" style="margin-top:0.5rem">
+      <span class="chip chip-blue">Gastrointestinal & hepatic imaging</span>
+      <span class="chip chip-blue">Musculoskeletal ultrasound</span>
+      <span class="chip chip-blue">Neuroimaging & MRI</span>
+      <span class="chip chip-blue">Ocular ultrasonography</span>
+      <span class="chip chip-blue">CT & perfusion imaging</span>
+      <span class="chip chip-green">Environmental health (Nepal)</span>
+      <span class="chip chip-green">Climate change & public health</span>
+      <span class="chip chip-green">Occupational safety & health</span>
+      <span class="chip chip-green">Rural development</span>
+      <span class="chip chip-red">AI in radiology & healthcare</span>
+      <span class="chip chip-red">Clinical research methodology</span>
+      <span class="chip chip-red">Medical education</span>
+    </div>
+
+    <div style="margin-top:2.5rem">
+      <p class="section-label">Licensure</p>
+      <div style="font-size:0.85rem;color:var(--soft);line-height:1.9;margin-top:0.5rem">
+        <div>🩺 Permanent Registration — Nepal Medical Council (2004)</div>
+        <div>📡 Specialty Registration, Radiodiagnosis &amp; Nuclear Medicine (2011)</div>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem">
+      <p class="section-label">Languages</p>
+      <div style="font-size:0.85rem;color:var(--soft);margin-top:0.5rem;line-height:2">
+        English · Nepali · Hindi · French · Chinese
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-section" id="experience">
+  <div class="exp-nav">
+    <h2 class="exp-nav-title">Career</h2>
+    <ul class="exp-nav-list">
+      <li class="exp-nav-item"><a href="#work">Work history</a></li>
+      <li class="exp-nav-item"><a href="#education">Education</a></li>
+      <li class="exp-nav-item"><a href="#training">Training</a></li>
+      <li class="exp-nav-item"><a href="#leadership">Academic leadership</a></li>
+    </ul>
+  </div>
+  <div class="exp-content">
+
+    <!-- Work -->
+    <div class="sub-head" id="work"><span class="sub-head-label">Work history</span><span class="sub-head-line"></span></div>
+    <div class="timeline">
+      <div class="tl-block">
+        <span class="tl-date">Jul 2019 – Present</span>
+        <div>
+          <div class="tl-role">Radiologist, Associate Professor</div>
+          <div class="tl-org">Nepalgunj Medical College and Teaching Hospital · Kathmandu University</div>
+          <span class="tl-badge badge-blue">Current position</span>
+        </div>
+      </div>
+      <div class="tl-block">
+        <span class="tl-date">Nov 2014 – Jun 2019</span>
+        <div>
+          <div class="tl-role">Radiologist, Assistant Professor</div>
+          <div class="tl-org">Nepalgunj Medical College and Teaching Hospital · Kathmandu University</div>
+        </div>
+      </div>
+      <div class="tl-block">
+        <span class="tl-date">Nov 2012 – Nov 2014</span>
+        <div>
+          <div class="tl-role">Consultant Radiologist</div>
+          <div class="tl-org">Mid-western Regional Hospital, Surkhet · Government of Nepal</div>
+        </div>
+      </div>
+      <div class="tl-block">
+        <span class="tl-date">Nov 2011 – Nov 2012</span>
+        <div>
+          <div class="tl-role">Radiologist, Lecturer</div>
+          <div class="tl-org">Nepalgunj Medical College and Teaching Hospital · Kathmandu University</div>
+        </div>
+      </div>
+      <div class="tl-block">
+        <span class="tl-date">Jan 2005 – Aug 2007</span>
+        <div>
+          <div class="tl-role">Medical Officer & Clinical Tutor</div>
+          <div class="tl-org">National Medical College and Teaching Hospital, Birgunj · Tribhuvan University</div>
+          <div class="tl-detail">Department of Medicine and Emergency — outpatient, emergency ward, ICU/CCU; undergraduate MBBS teaching during internal medicine rotations.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="sub-head" id="education" style="margin-top:3rem"><span class="sub-head-label">Education</span><span class="sub-head-line"></span></div>
+    <table class="edu-table">
+      <thead><tr>
+        <th>Year</th><th>Degree</th><th>Institution</th><th>Result</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>Ongoing</td><td>MSc Environmental & Occupational Health</td><td>Nepal Open University</td><td>—</td></tr>
+        <tr><td>2025</td><td>MA Rural Development</td><td>Mid-west University</td><td><span class="grade-pill">GPA 3.52</span></td></tr>
+        <tr><td>2011</td><td>Masters — Radiodiagnosis & Nuclear Medicine</td><td>Wuhan University School of Medicine, China</td><td><span class="grade-pill">Grade A</span></td></tr>
+        <tr><td>2004</td><td>MBBS</td><td>Nepalgunj Medical College, Kathmandu University</td><td><span class="grade-pill">First</span></td></tr>
+        <tr><td>1998</td><td>PCL — Science</td><td>Nepal Science Campus, Tribhuvan University</td><td><span class="grade-pill">First</span></td></tr>
+        <tr><td>1996</td><td>SSC</td><td>Pakistan Embassy College, Beijing, China</td><td><span class="grade-pill">A1</span></td></tr>
+      </tbody>
+    </table>
+
+    <!-- Training -->
+    <div class="sub-head" id="training" style="margin-top:3rem"><span class="sub-head-label">Professional training</span><span class="sub-head-line"></span></div>
+    <div class="timeline">
+      <div class="tl-block">
+        <span class="tl-date">Sep 2008 – Jun 2011</span>
+        <div>
+          <div class="tl-role">Residency — Radiodiagnosis & Nuclear Medicine</div>
+          <div class="tl-org">Zhongnan Hospital, Wuhan University, China</div>
+          <span class="tl-badge badge-blue">Government scholarship</span>
+        </div>
+      </div>
+      <div class="tl-block">
+        <span class="tl-date">May – Jun 2016</span>
+        <div>
+          <div class="tl-role">Medical Scientist Training — Musculoskeletal Radiology</div>
+          <div class="tl-org">Samsung Medical Center, Seoul, South Korea</div>
+          <span class="tl-badge badge-green">International grant award</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Academic Leadership -->
+    <div class="sub-head" id="leadership" style="margin-top:3rem"><span class="sub-head-label">Academic leadership & examination</span><span class="sub-head-line"></span></div>
+    <div class="timeline">
+      <div class="tl-block">
+        <span class="tl-date">Ongoing</span>
+        <div>
+          <div class="tl-role">Preceptor & Thesis Supervisor</div>
+          <div class="tl-org">7 MD Radiodiagnosis postgraduate students, Kathmandu University</div>
+        </div>
+      </div>
+      <div class="tl-block">
+        <span class="tl-date">Ongoing</span>
+        <div>
+          <div class="tl-role">External Examiner</div>
+          <div class="tl-org">MD Radiodiagnosis examinations, Kathmandu University</div>
+        </div>
+      </div>
+      <div class="tl-block">
+        <span class="tl-date">Ongoing</span>
+        <div>
+          <div class="tl-role">External Expert — Faculty Promotion</div>
+          <div class="tl-org">Karnali Academy of Health Sciences · Rapti Academy of Health Sciences</div>
+        </div>
+      </div>
+      <div class="tl-block">
+        <span class="tl-date">Ongoing</span>
+        <div>
+          <div class="tl-role">Interviewer</div>
+          <div class="tl-org">Public Service Commission (PSC), Nepal</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section class="pub-section" id="publications">
+  <div class="pub-inner">
+    <div class="pub-header">
+      <div>
+        <p class="section-label">Research output</p>
+        <h2 class="section-title" style="margin-bottom:0">Selected Publications</h2>
+      </div>
+      <div class="pub-filters">
+        <button class="pub-filter active" onclick="filterPubs('all',this)">All</button>
+        <button class="pub-filter" onclick="filterPubs('radiology',this)">Radiology</button>
+        <button class="pub-filter" onclick="filterPubs('environment',this)">Environment</button>
+        <button class="pub-filter" onclick="filterPubs('case',this)">Case Reports</button>
+      </div>
+    </div>
+
+    <div class="pub-grid" id="pub-grid">
+      <div class="pub-card" data-cat="environment">
+        <div class="pub-year">2026</div>
+        <div class="pub-title">Occupational & environmental health determinants in Nepal: temporal trends using the DHS 2016 & 2022</div>
+        <div class="pub-journal">NOU Multidisciplinary Journal · 1(1):63–74</div>
+      </div>
+      <div class="pub-card" data-cat="radiology">
+        <div class="pub-year">2026</div>
+        <div class="pub-title">Doppler assessment of inferior thyroid artery and correlation with thyroid volume in euthyroid adults</div>
+        <div class="pub-journal">Nepal J Med Sci · 11(1):20</div>
+      </div>
+      <div class="pub-card" data-cat="radiology">
+        <div class="pub-year">2026</div>
+        <div class="pub-title">Screening ultrasonography for thyroid pathology among medical students in Western Nepal</div>
+        <div class="pub-journal">Pak J Radiol · 36(2) [Accepted]</div>
+      </div>
+      <div class="pub-card" data-cat="radiology">
+        <div class="pub-year">2026</div>
+        <div class="pub-title">Prevalence and severity of atherosclerotic changes in the external carotid artery among chronic liver disease patients using color Doppler</div>
+        <div class="pub-journal">Birat J Health Sci · 11(1)</div>
+      </div>
+      <div class="pub-card" data-cat="radiology">
+        <div class="pub-year">2025</div>
+        <div class="pub-title">Sonographic evaluation of pancreatic morphology in patients with diabetes mellitus</div>
+        <div class="pub-journal">JNGMC · 23(2):10–14</div>
+      </div>
+      <div class="pub-card" data-cat="radiology">
+        <div class="pub-year">2025</div>
+        <div class="pub-title">Relationship between anterior cruciate ligament thickness and intercondylar distance in MRI</div>
+        <div class="pub-journal">JNGMC · 23(2):21–25</div>
+      </div>
+      <div class="pub-card" data-cat="radiology">
+        <div class="pub-year">2024</div>
+        <div class="pub-title">Neglected case: chronically retained and broken DJ stent following PCNL</div>
+        <div class="pub-journal">Radiology Case Reports · 19(2):812–17</div>
+      </div>
+      <div class="pub-card" data-cat="case">
+        <div class="pub-year">2024</div>
+        <div class="pub-title">Rare case of coexisting hepatic, splenic, and vertebral hemangiomas</div>
+        <div class="pub-journal">Radiology Case Reports · 19(4):1556–59</div>
+      </div>
+      <div class="pub-card" data-cat="radiology">
+        <div class="pub-year">2023</div>
+        <div class="pub-title">Intra and inter-observer variability: anterior chamber depth diameter using B-mode ultrasonography</div>
+        <div class="pub-journal">JNGMC · 21(2):1–4</div>
+      </div>
+      <div class="pub-card" data-cat="case">
+        <div class="pub-year">2023</div>
+        <div class="pub-title">Spontaneous extradural hematoma in a sickle cell beta thalassemia patient</div>
+        <div class="pub-journal">Clinical Case Reports · 11:e6917</div>
+      </div>
+      <div class="pub-card" data-cat="radiology">
+        <div class="pub-year">2020</div>
+        <div class="pub-title">Spectrum of imaging findings in oriental cerebral schistosomiasis categorized by MRI</div>
+        <div class="pub-journal">Nep J Radiol · 10(1):16–21</div>
+      </div>
+      <div class="pub-card" data-cat="radiology">
+        <div class="pub-year">2019</div>
+        <div class="pub-title">Intra and interobserver variability in transorbital sonographic measurement of optic nerve sheath diameter</div>
+        <div class="pub-journal">Nepalese J Radiol · 9(1):18–23</div>
+      </div>
+      <div class="pub-card pub-hidden-card" data-cat="radiology">
+        <div class="pub-year">2018</div>
+        <div class="pub-title">Ultrasonography in non-traumatic acute abdominal pain in a tertiary hospital of mid-western Nepal</div>
+        <div class="pub-journal">Nepalese J Radiol · 8(12):30–34</div>
+      </div>
+      <div class="pub-card pub-hidden-card" data-cat="environment">
+        <div class="pub-year">2017</div>
+        <div class="pub-title">Patient awareness of radiation exposure to common diagnostic imaging procedures in low socioeconomic Nepal</div>
+        <div class="pub-journal">Nepalese J Radiol · 7(1-2):9–12</div>
+      </div>
+      <div class="pub-card pub-hidden-card" data-cat="radiology">
+        <div class="pub-year">2014</div>
+        <div class="pub-title">Improved sensitivity of 3.0T SWI in detecting traumatic bleeds — predicting outcomes in mild TBI</div>
+        <div class="pub-journal">Acta Radiologica · 2014</div>
+      </div>
+      <div class="pub-card pub-hidden-card" data-cat="radiology">
+        <div class="pub-year">2013</div>
+        <div class="pub-title">MRI characteristics of primary intraspinal peripheral primitive neuroectodermal tumour</div>
+        <div class="pub-journal">Can Assoc Radiol J · 64(3):240–45</div>
+      </div>
+      <div class="pub-card pub-hidden-card" data-cat="radiology">
+        <div class="pub-year">2012</div>
+        <div class="pub-title">Inflammatory myofibroblastic tumor of lung — CT features in 20 patients</div>
+        <div class="pub-journal">Nepalese J Radiol · 2(1):18–24</div>
+      </div>
+      <div class="pub-card pub-hidden-card" data-cat="radiology">
+        <div class="pub-year">2011</div>
+        <div class="pub-title">Primary gastrointestinal lymphoma — comprehensive review</div>
+        <div class="pub-journal">World J Gastroenterol · 17(6):697–707</div>
+      </div>
+      <div class="pub-card pub-hidden-card" data-cat="case">
+        <div class="pub-year">2011</div>
+        <div class="pub-title">Rare synchronous primary large B-cell gastric lymphoma and retroperitoneal liposarcoma with inguinal hernia</div>
+        <div class="pub-journal">Current Oncology · 18(2):e103–e108</div>
+      </div>
+      <div class="pub-card pub-hidden-card" data-cat="radiology">
+        <div class="pub-year">2010</div>
+        <div class="pub-title">Primary esophageal lymphoma in immunocompetent patients — two cases and literature review</div>
+        <div class="pub-journal">World J Radiol · 2(8):334–38</div>
+      </div>
+      <div class="pub-card pub-hidden-card" data-cat="radiology">
+        <div class="pub-year">2009</div>
+        <div class="pub-title">Perfusion CT in colorectal cancer: protocols, clinical applications and emerging trends</div>
+        <div class="pub-journal">World J Gastroenterol · 15(26):3228–31</div>
+      </div>
+    </div>
+    <div class="pub-more">
+      <button class="pub-more-btn" id="pub-toggle" onclick="togglePubs()">Show all publications</button>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section class="awards-section" id="awards">
+  <div class="awards-left">
+    <p class="section-label">Recognition</p>
+    <h2 class="section-title">Scholarships<br>& Awards</h2>
+    <div class="award-item">
+      <div class="award-icon">🏅</div>
+      <div class="award-text">
+        <strong>International Grant Award</strong>
+        47th Annual Congress of Korean Society of Ultrasound in Medicine, Seoul, South Korea — May 2016
+      </div>
+    </div>
+    <div class="award-item">
+      <div class="award-icon">🥈</div>
+      <div class="award-text">
+        <strong>Silver Medal — KSUM Open 2016</strong>
+        "My Unforgettable Ultrasound" — 47th Annual Congress KSUM, Seoul, May 2016
+      </div>
+    </div>
+    <div class="award-item">
+      <div class="award-icon">🎓</div>
+      <div class="award-text">
+        <strong>Government of Nepal Scholarship — MBBS</strong>
+        Ministry of Education scholarship for medical studies at Nepalgunj Medical College, 1998
+      </div>
+    </div>
+    <div class="award-item">
+      <div class="award-icon">🎓</div>
+      <div class="award-text">
+        <strong>Government of Nepal Scholarship — Masters</strong>
+        Ministry of Education scholarship for Masters in Radiodiagnosis & Nuclear Medicine, Wuhan University, China, 2008
+      </div>
+    </div>
+  </div>
+  <div class="awards-right">
+    <p class="section-label">Continuing education & certifications</p>
+    <div class="cert-list">
+      <div class="cert-item">
+        <span class="cert-yr">Jun 2026</span>
+        <div class="cert-body">
+          <div class="cert-name">AI in Healthcare Certificate — Final score 98%</div>
+          <div class="cert-issuer">NBEMS, India · Cert: NBE-AIH-2026-17663</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <span class="cert-yr">Apr 2026</span>
+        <div class="cert-body">
+          <div class="cert-name">AI in Health Care CME Series — 4.0 CME credits (AMA PRA Category 1)</div>
+          <div class="cert-issuer">American Medical Association, USA</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <span class="cert-yr">May 2026</span>
+        <div class="cert-body">
+          <div class="cert-name">Introduction to Clinical Research — score 100%</div>
+          <div class="cert-issuer">The Global Health Network / Global Health Training Centre</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <span class="cert-yr">Sep 2024</span>
+        <div class="cert-body">
+          <div class="cert-name">Climate Change and Health Program</div>
+          <div class="cert-issuer">Yale School of Public Health, New Haven, USA</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <span class="cert-yr">Jul 2024</span>
+        <div class="cert-body">
+          <div class="cert-name">Human Health and Climate Change</div>
+          <div class="cert-issuer">UNITAR / WHO</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <span class="cert-yr">May 2024</span>
+        <div class="cert-body">
+          <div class="cert-name">Environmental Public Health Online Course (EPHOC) — 48 hrs</div>
+          <div class="cert-issuer">CDC / Tulane University / UAB, USA</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <span class="cert-yr">Aug 2023</span>
+        <div class="cert-body">
+          <div class="cert-name">Good Clinical Practice (GCP) v5 — Expires Aug 2026</div>
+          <div class="cert-issuer">NIH / NIDA Clinical Trials Network, USA</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <span class="cert-yr">May 2024</span>
+        <div class="cert-body">
+          <div class="cert-name">ICH Good Clinical Practice E6 (R2) — score 100%</div>
+          <div class="cert-issuer">The Global Health Network · Cert: 3f537049-d4ad-478a-9f77-6d9e459648cd</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG / WRITING -->
+<section class="blog-section" id="writing">
+  <div class="blog-inner">
+    <div class="blog-header">
+      <h2 class="blog-title">Writing &amp; Ideas</h2>
+      <a href="http://drprasannaghimire.wordpress.com/" target="_blank" class="blog-link">Visit blog ↗</a>
+    </div>
+    <div class="blog-grid">
+      <a class="blog-card" href="https://drprasannaghimire.wordpress.com/2026/04/29/challenges-and-the-way-ahead-to-address-soil-pollution-in-nepal/" target="_blank">
+        <div class="blog-tag">Environment · Apr 2026 <span class="blog-arrow">↗</span></div>
+        <div class="blog-card-title">Challenges and the way ahead to address soil pollution in Nepal</div>
+        <div class="blog-card-date">Urbanisation, pesticides, waste management, and policy recommendations for soil remediation in Nepal</div>
+      </a>
+      <a class="blog-card" href="https://drprasannaghimire.wordpress.com/2024/06/15/nepals-second-ndc/" target="_blank">
+        <div class="blog-tag">Climate Policy · Jun 2024 <span class="blog-arrow">↗</span></div>
+        <div class="blog-card-title">Nepal's Second Nationally Determined Contribution (NDC)</div>
+        <div class="blog-card-date">Analysis of Nepal's climate commitments — clean energy, electric mobility, smart agriculture, and health co-benefits</div>
+      </a>
+      <a class="blog-card" href="https://drprasannaghimire.wordpress.com/2025/04/29/rural-economy/" target="_blank">
+        <div class="blog-tag">Rural Development · Apr 2025 <span class="blog-arrow">↗</span></div>
+        <div class="blog-card-title">Rural Economy — structures, income gaps, and emerging trends in Nepal</div>
+        <div class="blog-card-date">Agricultural income, rural-urban disparities, globalization, and governance reforms for sustainable development</div>
+      </a>
+      <a class="blog-card" href="https://drprasannaghimire.wordpress.com/2023/10/11/noise/" target="_blank">
+        <div class="blog-tag">Occupational Health · Oct 2023 <span class="blog-arrow">↗</span></div>
+        <div class="blog-card-title">Noise: types, sources, safety limits, and control in Nepal</div>
+        <div class="blog-card-date">WHO guidelines, legal framework, and engineering controls for noise pollution management</div>
+      </a>
+      <a class="blog-card" href="https://drprasannaghimire.wordpress.com/2023/10/10/effects-of-environmental-degradation-on-human-health-along-with-future-consequences/" target="_blank">
+        <div class="blog-tag">Environmental Health · Oct 2023 <span class="blog-arrow">↗</span></div>
+        <div class="blog-card-title">Effects of environmental degradation on human health and future consequences</div>
+        <div class="blog-card-date">Soil, water, and air degradation — immediate, short-term, and long-term health impacts</div>
+      </a>
+      <a class="blog-card" href="https://drprasannaghimire.wordpress.com/2025/04/28/rural-community-and-development/" target="_blank">
+        <div class="blog-tag">Community Dev. · Apr 2025 <span class="blog-arrow">↗</span></div>
+        <div class="blog-card-title">Rural community and development — theories, trends, and CBOs in Nepal</div>
+        <div class="blog-card-date">From Gramsci's hegemony to Farmer-Managed Irrigation Systems — history and analysis of community-based development</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIPS -->
+<section class="memberships-section" id="memberships">
+  <p class="section-label">Professional affiliations</p>
+  <h2 class="section-title" style="margin-top:0.3rem">Memberships</h2>
+  <div class="mem-grid">
+    <div class="mem-card">Nepal Medical Association <span style="color:var(--mute);font-size:0.72rem;display:block">Life member</span></div>
+    <div class="mem-card">Nepal Radiologist Association <span style="color:var(--mute);font-size:0.72rem;display:block">Life member</span></div>
+    <div class="mem-card">Occupational Safety & Health Professionals, Nepal <span style="color:var(--mute);font-size:0.72rem;display:block">Life member</span></div>
+    <div class="mem-card">European Society of Radiology</div>
+    <div class="mem-card">Radiological Society of North America (RSNA)</div>
+    <div class="mem-card">Korean Society of Radiology</div>
+    <div class="mem-card">Korean Society of Ultrasound in Medicine</div>
+    <div class="mem-card">International Society of Intraoperative Radiation Therapy</div>
+  </div>
+</section>
+
+<!-- SERVICE -->
+<section class="service-grid" id="contact">
+  <div class="service-left">
+    <p class="section-label">Editorial & Academic service</p>
+    <h2 class="section-title">Professional<br>Service</h2>
+    <div class="service-item">
+      <span class="service-role">Editor</span>
+      <span class="service-text"><strong>Nepalese Journal of Radiology</strong> (2018–present)</span>
+    </div>
+    <div class="service-item">
+      <span class="service-role">Member</span>
+      <span class="service-text"><strong>Institutional Review Board</strong>, Nepalgunj Medical College (2023–present)</span>
+    </div>
+    <div class="service-item">
+      <span class="service-role">Member</span>
+      <span class="service-text"><strong>MBBS Subject Committee</strong>, Kathmandu University (2023–present)</span>
+    </div>
+    <div class="service-item">
+      <span class="service-role">Advisor</span>
+      <span class="service-text"><strong>Nepal Medical Association (NMA)</strong>, Bheri Branch, Nepalgunj (2024–present)</span>
+    </div>
+    <div class="service-item">
+      <span class="service-role">Reviewer</span>
+      <span class="service-text">Oxford Medical Case Reports; BMJ Case Reports; Clinical Gastroenterology & Hepatology; Radiology Case Reports; Egyptian J Radiol & Nuclear Medicine; Acta Radiologica Open; IDCases; J Nepal Health Research Council; Birat J Health Sci</span>
+    </div>
+    <div class="service-item">
+      <span class="service-role">Volunteer</span>
+      <span class="service-text"><strong>Health Advisor</strong> — WOREC; Swasthya Jeevan Narayani FM, Birgunj; Deurali Parivar, Kathmandu; Kalanki Mahila Jyoti Samuha; Rural Development Centre, Bara (2005–present)</span>
+    </div>
+  </div>
+  <div class="service-right">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">Get in touch</h2>
+    <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:1rem">
+      <div>
+        <div style="font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--mute);margin-bottom:0.3rem">Email</div>
+        <a href="mailto:drprasannaghimire@gmail.com" style="font-size:0.95rem;color:var(--accent);text-decoration:none;font-weight:500">drprasannaghimire@gmail.com</a>
+      </div>
+      <div>
+        <div style="font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--mute);margin-bottom:0.3rem">Phone</div>
+        <span style="font-size:0.9rem;color:var(--soft)">+977-1-4311552 · +977-9814288527 · +977-9844858404</span>
+      </div>
+      <div>
+        <div style="font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--mute);margin-bottom:0.3rem">Address</div>
+        <span style="font-size:0.9rem;color:var(--soft);line-height:1.7">Nepalgunj Medical College and Teaching Hospital<br>Kohalpur-11, Banke 21904, Nepal</span>
+      </div>
+      <div>
+        <div style="font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--mute);margin-bottom:0.3rem">Permanent address</div>
+        <span style="font-size:0.9rem;color:var(--soft)">Kathmandu-14, Nepal</span>
+      </div>
+      <div style="margin-top:0.5rem">
+        <a href="https://orcid.org/0000-0002-9263-3432" target="_blank" class="orcid-box">
+          <span class="orcid-dot">iD</span> ORCID: 0000-0002-9263-3432
+        </a>
+      </div>
+      <div class="social-row" style="margin-top:0.5rem">
+        <a href="https://www.linkedin.com/in/prasanna-ghimire-50ab5820/" target="_blank" class="social-link">LinkedIn</a>
+        <a href="http://twitter.com/prasannaghimire" target="_blank" class="social-link">Twitter</a>
+        <a href="http://www.facebook.com/prasanna.ghimire" target="_blank" class="social-link">Facebook</a>
+        <a href="http://drprasannaghimire.blogspot.com/" target="_blank" class="social-link">Blogger</a>
+        <a href="http://youtube.com/user/Drprasannaghimire" target="_blank" class="social-link">YouTube</a>
+        <a href="https://scholar.google.com/citations?user=JuO501gAAAAJ&sortby=pubdate" target="_blank" class="social-link">Google Scholar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Dr. Prasanna Ghimire</div>
+      <div class="footer-sub">Consultant Radiologist & Associate Professor<br>Nepalgunj Medical College and Teaching Hospital<br>Kathmandu University · Nepal</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <div class="footer-col-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#publications">Publications</a>
+        <a href="#writing">Writing</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Online presence</div>
+      <div class="footer-col-links">
+        <a href="https://orcid.org/0000-0002-9263-3432" target="_blank">ORCID</a>
+        <a href="https://scholar.google.com/citations?user=JuO501gAAAAJ" target="_blank">Google Scholar</a>
+        <a href="https://www.linkedin.com/in/prasanna-ghimire-50ab5820/" target="_blank">LinkedIn</a>
+        <a href="http://drprasannaghimire.wordpress.com/" target="_blank">WordPress Blog</a>
+        <a href="http://drprasannaghimire.blogspot.com/" target="_blank">Blogspot</a>
+        <a href="http://twitter.com/prasannaghimire" target="_blank">Twitter</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Dr. Prasanna Ghimire · Nepalgunj Medical College, Nepal</span>
+    <span class="footer-copy">drprasannaghimire@gmail.com</span>
+  </div>
+</footer>
+
+<script>
+const hiddenCards = document.querySelectorAll('.pub-hidden-card');
+hiddenCards.forEach(c => c.style.display = 'none');
+let pubsShown = false;
+
+function togglePubs() {
+  pubsShown = !pubsShown;
+  hiddenCards.forEach(c => c.style.display = pubsShown ? 'block' : 'none');
+  document.getElementById('pub-toggle').textContent = pubsShown ? 'Show fewer' : 'Show all publications';
+}
+
+function filterPubs(cat, btn) {
+  document.querySelectorAll('.pub-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pub-card').forEach(card => {
+    if (cat === 'all') {
+      card.style.display = card.classList.contains('pub-hidden-card') && !pubsShown ? 'none' : 'block';
+    } else {
+      const match = card.dataset.cat === cat;
+      card.style.display = match ? 'block' : 'none';
+    }
+  });
+}
+
+// Smooth reveal on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; }});
+}, {threshold:0.05});
+document.querySelectorAll('.pub-card,.tl-block,.award-item,.cert-item,.blog-card,.mem-card').forEach(el => {
+  el.style.opacity='0';el.style.transform='translateY(16px)';el.style.transition='opacity 0.4s ease, transform 0.4s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
