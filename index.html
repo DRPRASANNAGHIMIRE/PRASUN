@@ -2582,6 +2582,21 @@ nav{padding-left:clamp(.8rem,2.2vw,4rem)!important;padding-right:clamp(.8rem,2.2
 </nav>
 
 <!-- HERO -->
+<style>
+.hero-meta-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1.4rem}
+.hero-meta-row .hero-meta{flex:1 1 300px;min-width:0}
+.hero-video-wrap{flex:0 0 250px;max-width:100%}
+.hero-video{width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000;border:2px solid rgba(27,79,114,.35);box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.hero-video iframe{width:100%;height:100%;border:0;display:block}
+.hv-link{position:relative;display:block;width:100%;height:100%}
+.hv-link img{width:100%;height:100%;object-fit:cover;display:block}
+.hv-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.18);transition:background .2s}
+.hv-link:hover .hv-play{background:rgba(0,0,0,.05)}
+.hv-yt{display:block;margin-top:.35rem;font-size:.72rem;text-align:right;opacity:.75;text-decoration:none;color:inherit}
+.hv-yt:hover{opacity:1;text-decoration:underline}
+@media(max-width:700px){.hero-video-wrap{flex-basis:100%}}
+@media print{.hero-video-wrap{display:none!important}}
+</style>
 <section class="hero">
   <div class="hero-bg"></div>
 
@@ -2621,12 +2636,42 @@ nav{padding-left:clamp(.8rem,2.2vw,4rem)!important;padding-right:clamp(.8rem,2.2
       <span class="pill pill-rural">Rural Development</span>
       <span class="pill" style="background:rgba(42,74,110,0.12);border-color:rgba(42,74,110,0.4);color:#2a4a6e;">Healthcare Management</span>
     </div>
+    <div class="hero-meta-row">
     <div class="hero-meta">
       <div class="hero-meta-item"><strong>Editor</strong> — Nepalese Journal of Radiology (2018–2025)</div>
       <div class="hero-meta-item"><strong>IRC Member</strong> — NGMC (2023–present)</div>
       <div class="hero-meta-item"><strong>Advisor</strong> — Nepal Medical Association, Bheri Branch</div>
       <div class="hero-meta-item"><strong>Reviewer</strong> — More than 10 international journals</div>
       <div class="hero-meta-item"><strong>Languages</strong> — English · Nepali (<span class="nat nat-dev" lang="ne">नेपाली</span>) · Hindi (<span class="nat nat-dev" lang="hi">हिन्दी</span>) · French (<span class="nat nat-fr" lang="fr">Français</span>) · Chinese (<span class="nat nat-zh" lang="zh-Hans">中文</span>)</div>
+    </div>
+    <div class="hero-video-wrap">
+    <div class="hero-video" id="heroVideo">
+      <a class="hv-link" href="https://youtu.be/Kir1pODjzaM" target="_blank" rel="noopener" aria-label="Play featured video on YouTube">
+        <img src="https://i.ytimg.com/vi/Kir1pODjzaM/hqdefault.jpg" alt="Featured video thumbnail" loading="lazy">
+        <span class="hv-play" aria-hidden="true"><svg viewBox="0 0 68 48" width="56" height="40"><path d="M66.5 7.7a8 8 0 0 0-5.6-5.7C55.9.7 34 .7 34 .7S12.1.7 7.1 2A8 8 0 0 0 1.5 7.7C.2 12.7.2 24 .2 24s0 11.3 1.3 16.3A8 8 0 0 0 7.1 46c5 1.3 26.9 1.3 26.9 1.3s21.9 0 26.9-1.3a8 8 0 0 0 5.6-5.7c1.3-5 1.3-16.3 1.3-16.3s0-11.3-1.3-16.3z" fill="#f00"/><path d="M27 34l18-10-18-10z" fill="#fff"/></svg></span>
+      </a>
+    </div>
+    <a class="hv-yt" href="https://youtu.be/Kir1pODjzaM" target="_blank" rel="noopener">Open on YouTube ↗</a>
+    </div>
+    <script>
+    (function(){
+      var box=document.getElementById('heroVideo');if(!box)return;
+      var link=box.querySelector('.hv-link');
+      link.addEventListener('click',function(e){
+        e.preventDefault();
+        var q='autoplay=1&rel=0&playsinline=1';
+        // origin is only valid on http(s); on file:// it would be "null"
+        if(location.protocol==='http:'||location.protocol==='https:')q+='&origin='+encodeURIComponent(location.origin);
+        var f=document.createElement('iframe');
+        f.src='https://www.youtube.com/embed/Kir1pODjzaM?'+q;
+        f.title='Featured video – Dr. Prasanna Ghimire';
+        f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        f.setAttribute('allowfullscreen','');
+        f.referrerPolicy='strict-origin-when-cross-origin';
+        box.innerHTML='';box.appendChild(f);
+      });
+    })();
+    </script>
     </div>
   </div>
 
