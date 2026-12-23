@@ -1867,7 +1867,99 @@ nav a:hover,nav button:hover{color:#f0bd8c!important;-webkit-text-fill-color:#f0
 <style>@media screen and (min-width:961px){nav .nl-name{font-size:1.75rem!important}nav .nl-top .nav-cred{font-size:.9rem!important}nav .nl-title{font-size:1.05rem!important}
 nav{padding-top:2px!important;padding-bottom:2px!important}nav .nav-links{row-gap:0!important;column-gap:.15rem!important}nav .nav-links>li>a{font-size:.92rem!important;letter-spacing:0!important;padding:.35rem .4rem!important;line-height:1.3!important}}</style>
 <style>.hero-about-panel .hero-about-text.ha-tagline{font-family:'Cormorant Garamond',Georgia,serif!important;font-style:italic;font-weight:600;font-size:clamp(1.5rem,2.2vw,2.1rem)!important;line-height:1.3!important;text-align:center!important;width:100%;max-width:none;margin:.3rem auto 1rem;padding-bottom:.6rem;border-bottom:2px solid #b8632f;color:#12283a!important;-webkit-text-fill-color:#12283a}</style><style>.hero .hero-about-panel .hero-about-label{margin-bottom:0!important;line-height:1.2!important}.hero .hero-about-panel .hero-about-text.ha-tagline{margin-top:.15rem!important;line-height:1.2!important}</style>
-</head>
+<style id="gh-theme">
+:root{--ink:#e6edf3!important;--deep:#161b22!important;--forest:#3fb950!important;--sage:#56d364!important;--gold:#58a6ff!important;--gold-light:#79c0ff!important;--cream:#161b22!important;--parchment:#161b22!important;--warm:#0d1117!important;--line:#30363d!important;--serif:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif!important;--sans:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif!important}
+html,body{background:#0d1117!important;color:#e6edf3}
+html body nav,html body .nav-links .dd,html body .nav-links .dd .sub{background:#010409!important;border-color:#30363d!important}
+html body .hero-name,html body h1,html body h2{font-style:normal!important}
+html body .hero .hero-center, html body .hero .hero-about-panel{background:#0d1117!important}
+html body .hero .hero-center div.hero-id *, html body .hero .hero-about-panel *{color:#e6edf3!important;-webkit-text-fill-color:#e6edf3!important}
+html body .hero .hero-about-panel .hero-about-label, html body .hero .hero-about-panel .ha-tagline{color:#58a6ff!important;-webkit-text-fill-color:#58a6ff!important}
+html body .pc-svg text{fill:#c9d1d9!important}
+html body .hero .hero-about-stats *{color:#e6edf3!important;-webkit-text-fill-color:#e6edf3!important;opacity:1!important}
+html body .hero .hero-about-stats>*{background:#161b22!important;border-color:#30363d!important}
+html body .hero .hero-about-stats>*>:first-child{color:#58a6ff!important;-webkit-text-fill-color:#58a6ff!important}
+#gh-photo{display:block;width:130px;height:130px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1px solid #30363d;margin:0 auto .8rem}
+#gh-side b{text-align:center}
+@media(min-width:1200px){html body .hero .hero-photo-frame,html body .hero .hero-social,html body .hero .hero-id-row{display:none!important}}
+html body .hero .hero-center div.hero-pills .pill{border:1px solid!important;background:#0d1117!important;font-weight:600}
+html body .hero .hero-center div.hero-pills .pill-radio{color:#58a6ff!important;border-color:#58a6ff!important;-webkit-text-fill-color:#58a6ff!important}
+html body .hero .hero-center div.hero-pills .pill-eoh{color:#f0883e!important;border-color:#f0883e!important;-webkit-text-fill-color:#f0883e!important}
+html body .hero .hero-center div.hero-pills .pill-rural{color:#56d364!important;border-color:#56d364!important;-webkit-text-fill-color:#56d364!important}
+html body .hero .hero-center div.hero-pills .pill:not(.pill-radio):not(.pill-eoh):not(.pill-rural){color:#d2a8ff!important;border-color:#d2a8ff!important;-webkit-text-fill-color:#d2a8ff!important}
+@media(min-width:961px){html body .hero{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)!important}}
+#gh-row{flex:0 0 100%!important;width:100%;display:flex;flex-wrap:wrap;gap:1rem;align-items:stretch;margin-top:1rem}
+#gh-row .hero-video{flex:1 1 230px!important;aspect-ratio:16/9!important;align-self:flex-start!important;min-height:0!important;height:auto!important}
+#gh-row .gh-graph{flex:1 1 200px!important}
+#gh-info{flex:1.2 1 250px;min-width:0;display:flex;flex-direction:column;gap:.8rem;justify-content:space-between}
+#gh-info .hero-meta{margin:0!important;font-size:.85rem}
+#gh-info .hero-meta *{font-size:.85rem!important}
+#gh-info .hero-about-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.5rem!important;margin:0!important}
+#gh-row .hero-video{width:auto!important;min-width:0;max-width:none!important;align-self:stretch!important}
+#gh-row .gh-graph{align-self:flex-start;margin:0;min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:.7rem}
+#gh-row .gh-graph h3{font-size:.8rem;margin-bottom:.4rem}
+#gh-row .gh-graph .y{min-width:0;flex:1}#gh-row .gh-graph i{width:100%;max-width:11px;height:9px}#gh-row .gh-graph small{font-size:.55rem}
+#gh-row .gh-graph .yrs{gap:2px}
+@media(max-width:700px){#gh-row{flex-direction:column;flex-wrap:nowrap}#gh-row>*{flex:none!important;width:100%!important}#gh-row .hero-video{aspect-ratio:16/9!important}}
+#gh-soc{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;margin:1rem .3rem .5rem;padding-top:.9rem;border-top:1px solid #30363d}
+#gh-soc span.t{grid-column:1/-1;font-size:.72rem;color:#8b949e;text-transform:uppercase;letter-spacing:.08em;margin:0 .2rem .2rem}
+#gh-side #gh-soc a{display:flex;align-items:center;gap:.4rem;padding:.3rem .35rem;border:1px solid #30363d;border-radius:6px;font-size:.66rem;gap:.3rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gh-side #gh-soc a:hover{background:#161b22}
+@media(min-width:1200px){#gh-row .gh-graph{display:none!important}}
+html body .pt3-card.gh-graph{margin:0!important;padding:.7rem!important;border:1px solid #30363d!important;border-radius:8px!important;background:#0d1117!important;box-sizing:border-box;width:100%!important;max-width:100%!important;overflow:hidden!important;align-self:flex-start}
+#gh-side .gh-graph-side{margin:1rem .6rem .8rem!important;width:auto!important;background:#0d1117!important}
+#gh-side .gh-graph-side svg{width:100%!important;height:auto!important}
+html body .gh-graph svg text{fill:#c9d1d9!important;font-size:11px!important}
+html body .gh-graph svg line{stroke:#30363d!important}
+html body .gh-graph .pt3-title{color:#e6edf3!important}
+html body .gh-graph .pt3-legend,html body .gh-graph .pt3-legend span{color:#9da7b3!important;font-size:.7rem!important;opacity:1!important}
+html body .gh-graph .pt3-legend{display:flex;gap:.6rem;flex-wrap:nowrap}html body .gh-graph .pt3-legend span{white-space:nowrap}html body .gh-graph .pt3-head{flex-wrap:wrap;gap:.3rem}
+#gh-side .gh-graph-side h3{font-size:.72rem;color:#8b949e;margin-bottom:.5rem}
+#gh-side .gh-graph-side .y{min-width:0;flex:1}#gh-side .gh-graph-side i{width:100%;max-width:9px;height:8px}#gh-side .gh-graph-side small{font-size:.5rem}#gh-side .gh-graph-side .yrs{gap:1px}
+html body #specialties{padding:0!important;margin:1rem 0 0!important;background:none!important;border:0!important}
+html body #specialties .sec-label{display:flex;align-items:center;gap:.6rem;margin:0 0 .5rem!important}
+html body #specialties .sec-label-text{font-size:.8rem!important}
+#gh-dom-btn{font:600 .7rem var(--sans);background:#21262d;color:#e6edf3;border:1px solid #30363d;border-radius:6px;padding:.2rem .6rem;cursor:pointer;white-space:nowrap}
+html body #specialties .specialties-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:.4rem!important;padding:0!important}
+html body #specialties .spec-card{padding:.55rem .5rem!important;min-height:0!important;border-radius:6px!important}
+html body #specialties .spec-card .spec-title{font-size:.72rem!important;line-height:1.25!important;margin:0!important}
+html body #specialties .spec-card .spec-sub{font-size:.6rem!important;margin-top:.15rem!important}
+html body #specialties .spec-card .spec-icon{font-size:1rem!important;display:block;margin-bottom:.2rem}
+html body #specialties .spec-card .spec-num,html body #specialties .spec-card .spec-desc,html body #specialties .spec-card .spec-tags{display:none!important}
+html body #specialties.gh-open .specialties-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important}
+html body #specialties.gh-open .spec-card .spec-desc{display:block!important;font-size:.72rem!important;margin-top:.4rem}
+html body #specialties.gh-open .spec-card .spec-tags{display:flex!important;flex-wrap:wrap;gap:.2rem;margin-top:.4rem}
+html body #specialties.gh-open .spec-card .spec-tag{font-size:.6rem!important}
+@media(max-width:700px){html body #specialties .specialties-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+html body footer .footer-grid{grid-template-columns:1fr!important;gap:.6rem!important}
+html body footer .footer-grid>div:not(:first-child){display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
+html body footer .footer-col-title{margin:0!important;min-width:105px}
+html body footer .footer-col-links{flex-direction:row!important;flex-wrap:wrap;gap:.3rem 1.2rem!important}
+html body .beyond-card{background:#161b22!important}
+html body footer *{color:#9da7b3!important}
+html body footer .footer-col-title, html body footer a:hover{color:#e6edf3!important}
+html body svg[aria-labelledby^="pt"] text{fill:#c9d1d9!important}
+html body svg[aria-labelledby^="pt"] line{stroke:#30363d!important}
+html body .pc-svg text{fill:#c9d1d9!important}
+#gh-side{display:none}
+.hero>*,.hero-split,.hero-split-main{min-width:0!important}
+@media(max-width:600px){.gh-graph .yrs{gap:2px}.gh-graph .y{min-width:0;flex:1}.gh-graph i{width:8px;height:8px}.gh-graph small{font-size:.5rem}}
+.gh-graph{box-sizing:border-box;width:100%;max-width:100%;border:1px solid #30363d;border-radius:8px;padding:1rem;margin:1.4rem 0;overflow-x:auto}
+.gh-graph h3{font:400 1rem var(--sans);margin-bottom:.8rem}
+.gh-graph .yrs{display:flex;gap:6px;align-items:flex-end}
+.gh-graph .y{display:flex;flex-direction:column-reverse;gap:3px;align-items:center;min-width:24px}
+.gh-graph i{width:12px;height:12px;border-radius:2px}
+.gh-graph small{order:-1;font-size:.65rem;color:#8b949e}
+@media(min-width:1200px){
+ body{padding-left:290px!important}
+ html body nav{left:290px!important;width:calc(100% - 290px)!important}
+ #gh-side{display:block;position:fixed;left:0;top:0;bottom:0;width:290px;overflow:auto;background:#010409;border-right:1px solid #30363d;border-radius:0 12px 12px 0;z-index:400;padding:1.2rem .8rem}
+ #gh-side b{display:block;font-size:1rem;margin:0 .6rem 1rem}
+ #gh-side a{display:block;color:#e6edf3;text-decoration:none;padding:.28rem .6rem;border-radius:6px;font-size:.9rem}
+ #gh-side a:hover{background:#161b22}
+ #x-progress{left:290px}
+}
+</style></head>
 <body>
 
 
@@ -2042,6 +2134,9 @@ nav{padding-top:2px!important;padding-bottom:2px!important}nav .nav-links{row-ga
     
   </div>
 </section>
+<style id="early-meta-color">html body .hero .hero-meta,html body .hero .hero-meta *{color:#e6edf3!important;-webkit-text-fill-color:#e6edf3}</style>
+<script id="early-hero-row">(function(){var hv=document.getElementById('heroVideo'),an=document.querySelector('.hero-id-row');if(!hv||!an)return;var row=document.createElement('div'),inf=document.createElement('div');row.id='gh-row';inf.id='gh-info';var me=document.querySelector('.hero-meta'),st=document.querySelector('.hero-about-stats');an.parentNode.insertBefore(row,an.nextSibling);row.appendChild(hv);[['align-self','flex-start'],['height','auto'],['aspect-ratio','16/9']].forEach(function(x){hv.style.setProperty(x[0],x[1],'important')});if(me)inf.appendChild(me);if(st)inf.appendChild(st);row.appendChild(inf)})();</script>
+
 
 <!-- TICKER -->
 <style>.ticker{animation-duration:90s;width:max-content}.ticker:hover,.ticker:focus-within{animation-play-state:paused}.ticker-item a{color:#f3e3a8;text-decoration:none;font-weight:700}.ticker-item a:hover{text-decoration:underline}</style>
@@ -46353,4 +46448,163 @@ html body .hero .hero-center div.hero-id .nav-cred{font-size:clamp(1.15rem,3.05c
 @media screen and (min-width:961px){html body .hero .hero-center div.hero-id .nl-top{flex-wrap:nowrap!important}}
 </style>
 <style id="phone-tools-fit">#m-menu details details{margin-left:1rem}@media screen and (max-width:960px){html body nav .nav-tools{flex:1 1 100%!important;min-width:0;margin:0!important;padding:4px 0}}</style>
+<script id="gh-js">
+(function(){
+var side=document.createElement('aside');side.id='gh-side';side.innerHTML='<b>Dr. Prasanna Ghimire</b>';
+var ph=document.querySelector('.hero-photo-frame img');if(ph){var im=new Image();im.id='gh-photo';im.src=ph.src;im.alt=ph.alt;side.insertBefore(im,side.firstChild)}
+[['Home','#'],['Highlights','#highlights'],['Roles','#about'],['Career','#career'],['Publications','#publications'],['Awards','#awards'],['Service','#service'],['Academic','#academic'],['Collaborate','#collaborate'],['Contact','#contact']].forEach(function(x){var a=document.createElement('a');a.textContent=x[0];a.href=x[1];side.appendChild(a)});
+var so=document.querySelector('.hero-social');if(so){var sc=document.createElement('div');sc.id='gh-soc';sc.innerHTML='';so.querySelectorAll('a').forEach(function(a){var l=document.createElement('a');l.href=a.href;l.target='_blank';l.rel='noopener';var sv=a.querySelector('svg');if(sv)l.appendChild(sv.cloneNode(true));var t=document.createElement('span');var sp=a.querySelector('span');var nm=(sp?sp.textContent:a.textContent).trim();t.textContent=nm=='Google Scholar'?'Scholar':nm=='Web of Science'?'WoS':nm=='Twitter / X'?'X (Twitter)':nm=='ResearchGate'?'ResearchGate':nm;if(nm.indexOf('Twitter')==0&&sv){l.querySelector('svg').querySelectorAll('*').forEach(function(q){q.setAttribute('fill','#e6edf3')});l.querySelector('svg').setAttribute('fill','#e6edf3')}l.appendChild(t);sc.appendChild(l)});side.appendChild(sc)}
+var acA=[].filter.call(side.querySelectorAll('a'),function(a){return a.textContent=='Academic'})[0],acLi=[].filter.call(document.querySelectorAll('nav .nav-links > li'),function(li){var a=li.querySelector(':scope > a');return a&&a.getAttribute('href')=='#academic'})[0];
+if(acA&&acLi){var ad=document.createElement('details');ad.className='gh-dd gh-ac';var sm=document.createElement('summary');sm.textContent='Academic';ad.appendChild(sm);
+var ov=document.createElement('a');ov.href='#academic';ov.textContent='All subjects';ad.appendChild(ov);
+acLi.querySelectorAll(':scope > .dd > li').forEach(function(li){if(li.classList.contains('has-sub')||/MHCM/i.test(li.textContent))return;var a=li.querySelector('a');if(!a)return;var n=document.createElement('a');n.href=a.getAttribute('href');n.textContent=a.textContent;ad.appendChild(n)});
+acA.replaceWith(ad)}
+document.body.appendChild(side);
+var ys=[];document.querySelectorAll('svg title').forEach(function(t){var m=t.textContent.match(/^(20\d\d): (\d+) article/);if(m)ys.push([+m[1],+m[2]])});
+var host=document.querySelector('.hero-split-main');
+if(host&&ys.length){var g=document.createElement('div');g.className='gh-graph';var n=ys.reduce(function(a,y){return a+y[1]},0);
+g.innerHTML='<h3>'+n+' journal articles, 2009–2026</h3><div class="yrs">'+ys.map(function(y,ix){var c=y[1]>7?'#39d353':y[1]>4?'#26a641':y[1]>2?'#006d32':'#0e4429',q='';for(var i=0;i<y[1];i++)q+='<i style="background:'+c+'"></i>';return '<div class="y" title="'+y[0]+': '+y[1]+'"><small>'+(ix%2?'&nbsp;':String(y[0]).slice(2))+'</small>'+q+'</div>'}).join('')+'</div>';var pc0=document.querySelector('#pub-trio .pt3-card');if(pc0){g=pc0.cloneNode(true);g.className='pt3-card gh-graph';g.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id')});var sv0=g.querySelector('svg');if(sv0)sv0.removeAttribute('aria-labelledby')}host.appendChild(g);var hv=document.getElementById('heroVideo');if(hv){var row=document.getElementById('gh-row');if(row){row.insertBefore(g,document.getElementById('gh-info'))}else{row=document.createElement('div');row.id='gh-row';var an=document.querySelector('.hero-id-row');if(an&&an.parentNode)an.parentNode.insertBefore(row,an.nextSibling);else hv.parentNode.insertBefore(row,hv);row.appendChild(hv);row.appendChild(g);hv.style.setProperty('align-self','flex-start','important');hv.style.setProperty('height','auto','important');hv.style.setProperty('aspect-ratio','16/9','important');var me=document.querySelector('.hero-meta'),st=document.querySelector('.hero-about-stats'),inf=document.createElement('div');inf.id='gh-info';if(me)inf.appendChild(me);if(st)inf.appendChild(st);row.appendChild(inf);}var g2=g.cloneNode(true);g2.classList.add('gh-graph-side');side.appendChild(g2)}
+var sp=document.getElementById('specialties');if(sp&&host){var lb=sp.querySelector('.sec-label-text');if(lb)lb.textContent='Domains of Practice';var tg=document.createElement('button');tg.type='button';tg.id='gh-dom-btn';tg.textContent='Show details';tg.onclick=function(){var on=sp.classList.toggle('gh-open');tg.textContent=on?'Hide details':'Show details'};var lab=sp.querySelector('.sec-label');if(lab)lab.appendChild(tg);host.appendChild(sp)}}
+/* darken hard-coded light colours */
+function rgb(c){var m=c.match(/[\d.]+/g);return m&&c.indexOf('rgb')==0?m.map(Number):null}
+function lum(c){return (.299*c[0]+.587*c[1]+.114*c[2])/255}
+function paint(root){var els=[root].concat([].slice.call(root.querySelectorAll('*')));
+els.forEach(function(e){if(!(e instanceof HTMLElement)||e.closest('.gh-graph')||e.closest('.hero-pills')||e.closest('#gh-soc')||/^(IMG|IFRAME|SCRIPT|STYLE|VIDEO)$/.test(e.tagName))return;
+var s=getComputedStyle(e),b=rgb(s.backgroundColor),f=rgb(s.color),bd=rgb(s.borderTopColor);
+if(s.backgroundImage.indexOf('gradient')>-1&&e.id!='x-progress')e.style.setProperty('background-image','none','important'),e.style.setProperty('background-color','#161b22','important');
+else if(b&&(b[3]===undefined||b[3]>.5)&&lum(b)>.55)e.style.setProperty('background-color',lum(b)>.93&&b[0]<250?'#0d1117':'#161b22','important');
+if(f&&lum(f)<.55){var bl=Math.max(f[0],f[1],f[2])-Math.min(f[0],f[1],f[2]);e.style.setProperty('color',bl>50?'#58a6ff':lum(f)<.25?'#e6edf3':'#9da7b3','important')}
+if(bd&&parseFloat(s.borderTopWidth)&&(lum(bd)>.6||lum(bd)<.15))e.style.setProperty('border-color','#30363d','important')})}
+function svgfix(){document.querySelectorAll('.pc-yl').forEach(function(t){t.style.setProperty('fill','#c9d1d9','important')});document.querySelectorAll('svg text').forEach(function(t){var v=t.closest('svg');if(v.querySelector('rect'))return;var c=rgb(getComputedStyle(t).fill);if(c&&lum(c)<.55)t.style.setProperty('fill','#e6edf3','important')})}
+function go(){setTimeout(svgfix,800);var st=document.createElement('style');st.textContent='*{transition:none!important}';document.head.appendChild(st);paint(document.body);
+new MutationObserver(function(m){m.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType==1)paint(n)})})}).observe(document.body,{childList:true,subtree:true})}
+if(document.readyState=='complete')go();else addEventListener('load',go);
+})();
+</script><style id="eoh-css">#eoh-ov{position:fixed;inset:0;z-index:2147483200;display:none;flex-direction:column;background:#0d1117;color:#e6edf3;font:14px/1.55 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+#eoh-ov.on{display:flex}
+#eoh-ov .eh{display:flex;align-items:center;gap:1rem;padding:.7rem 1.2rem;background:#010409;border-bottom:1px solid #30363d}
+#eoh-ov .eh b{font-size:1.05rem}
+#eoh-ov .eh span{flex:1;color:#8b949e;font-size:.8rem}
+#eoh-ov button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid #30363d;background:#21262d;color:#e6edf3;padding:.4rem .8rem}
+#eoh-ov button:hover{background:#30363d}
+#eoh-ov .et{display:flex;gap:.4rem;flex-wrap:wrap;padding:.7rem 1.2rem;border-bottom:1px solid #30363d;background:#0d1117}
+#eoh-ov .et button.on{background:#1f6feb;border-color:#388bfd;color:#fff}
+#eoh-ov .eb{flex:1;overflow:auto;padding:1.2rem}
+#eoh-ov .pane{max-width:820px;margin:0 auto}
+#eoh-ov h4{margin:1.6rem 0 .5rem;font-size:1rem;color:#58a6ff}
+#eoh-ov p{margin:.5rem 0;color:#c9d1d9}
+#eoh-ov p.n{color:#8b949e;font-size:.85rem}
+#eoh-ov .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.7rem;margin:.6rem 0;align-items:end}
+#eoh-ov .g.r{grid-template-columns:1fr 1fr 44px}
+#eoh-ov label{display:flex;flex-direction:column;gap:.25rem;font-size:.82rem;color:#9da7b3}
+#eoh-ov input,#eoh-ov select{font:inherit;padding:.45rem .55rem;border-radius:6px;border:1px solid #30363d;background:#161b22;color:#e6edf3;width:100%}
+#eoh-ov input:focus,#eoh-ov select:focus{outline:2px solid #1f6feb;border-color:#1f6feb}
+#eoh-ov .ab{margin:.3rem 0 .6rem}
+#eoh-ov .er{margin:1rem 0;padding:.9rem 1rem;border:1px solid #30363d;border-left:4px solid #58a6ff;border-radius:8px;background:#161b22}
+#eoh-ov .er.ok{border-left-color:#3fb950}#eoh-ov .er.wn{border-left-color:#d29922}#eoh-ov .er.ex{border-left-color:#f85149}
+#eoh-ov .rr{display:flex;justify-content:space-between;gap:1rem;padding:.25rem 0;border-bottom:1px solid #21262d}
+#eoh-ov .rr:last-of-type{border-bottom:0}
+#eoh-ov .rr b{color:#e6edf3;white-space:nowrap}
+#eoh-ov .ef{padding:.5rem 1.2rem;border-top:1px solid #30363d;color:#8b949e;font-size:.75rem;background:#010409}
+@media(max-width:600px){#eoh-ov .eh span{display:none}#eoh-ov .rr{flex-direction:column;gap:0}}
+
+#gh-side details.gh-dd>summary{list-style:none;cursor:pointer;color:#e6edf3;padding:.28rem .6rem;border-radius:6px;font-size:.9rem;display:flex;justify-content:space-between}
+#gh-side details.gh-dd>summary::-webkit-details-marker{display:none}
+#gh-side details.gh-dd>summary::after{content:"\25B8";color:#8b949e}
+#gh-side details.gh-dd[open]>summary::after{content:"\25BE"}
+#gh-side details.gh-dd>summary:hover{background:#161b22}
+#gh-side details.gh-dd>a,#gh-side details.gh-dd>details{margin-left:.9rem;font-size:.85rem}
+#gh-side details.gh-dd>a{color:#9da7b3}
+#gh-side details.gh-in>a{margin-left:.9rem}
+</style><script id="eoh-js">(function(){
+var $=function(s,r){return (r||document).querySelector(s)};
+var ov=document.createElement('div');ov.id='eoh-ov';
+ov.innerHTML='<div class="eh"><b>EOH Field Calculator</b><span>Noise · Heat stress · Chemical exposure · Lifting · Air quality — runs in your browser, nothing is sent anywhere</span><button id="eoh-x">Close ✕</button></div>'+
+'<div class="et" id="eoh-tabs"></div><div class="eb" id="eoh-body"></div>'+
+'<div class="ef">Screening and teaching aid only. It does not replace measurement by a qualified occupational hygienist, the legal limits that apply where you work, or clinical judgement.</div>';
+document.body.appendChild(ov);
+function num(id){var v=parseFloat($('#'+id).value);return isNaN(v)?NaN:v}
+function f(x,d){return isFinite(x)?(+x).toFixed(d==null?2:d):'—'}
+function box(html,cls){return '<div class="er '+(cls||'')+'">'+html+'</div>'}
+function row(k,v){return '<div class="rr"><span>'+k+'</span><b>'+v+'</b></div>'}
+function fld(id,label,val,extra){return '<label>'+label+'<input id="'+id+'" type="number" step="any" value="'+val+'" '+(extra||'')+'></label>'}
+function sel(id,label,opts){return '<label>'+label+'<select id="'+id+'">'+opts.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select></label>'}
+var T={};
+/* ---------- NOISE ---------- */
+T.noise={name:'Noise',html:function(){return '<p class="n">Add each period of a shift: the average A-weighted level (dBA) and the hours spent at it.</p><div id="nz-rows"></div><button class="ab" id="nz-add">+ Add period</button><div id="nz-out"></div><h4>Allowed time at one level</h4><div class="g">'+fld('nz-l1','Level (dBA)',94)+'</div><div id="nz-one"></div>'},
+init:function(){var rows=$('#nz-rows');function add(l,h){var d=document.createElement('div');d.className='g r';d.innerHTML='<label>Level (dBA)<input type="number" step="any" class="nzl" value="'+l+'"></label><label>Hours<input type="number" step="any" class="nzh" value="'+h+'"></label><button class="rm">✕</button>';d.querySelector('.rm').onclick=function(){d.remove();calc()};rows.appendChild(d);d.addEventListener('input',calc)}
+function calc(){var L=[].map.call(document.querySelectorAll('.nzl'),function(e){return parseFloat(e.value)}),H=[].map.call(document.querySelectorAll('.nzh'),function(e){return parseFloat(e.value)});var dn=0,dOsha=0,tot=0,ok=true;
+for(var i=0;i<L.length;i++){if(isNaN(L[i])||isNaN(H[i])){ok=false;continue}tot+=H[i];dn+=H[i]/(8/Math.pow(2,(L[i]-85)/3));dOsha+=(L[i]>=80?H[i]/(8/Math.pow(2,(L[i]-90)/5)):0)}
+var twaN=10*Math.log10(Math.max(dn,1e-9)/1)+85,twaO=16.61*Math.log10(Math.max(dOsha,1e-9))+90;
+if(!L.length||dn<=0){$('#nz-out').innerHTML='';return}
+var s=dn>=1?'ex':dn>=.5?'wn':'ok';
+$('#nz-out').innerHTML=box(row('Total time entered',f(tot,1)+' h')+row('NIOSH dose (85 dBA, 3 dB exchange)',f(dn*100,0)+' %')+row('NIOSH 8-h TWA',f(twaN,1)+' dBA')+row('OSHA dose (90 dBA, 5 dB exchange, 80 dBA threshold)',f(dOsha*100,0)+' %')+row('OSHA 8-h TWA',(dOsha>0?f(twaO,1):'below threshold')+' dBA')+'<p>'+(dn>=1?'NIOSH dose is 100% or more: above the recommended limit. Reduce exposure at source, and use a hearing conservation programme with audiometry and hearing protection.':dn>=.5?'Dose is 50% or more of the limit: monitoring and a hearing conservation programme are advised.':'Dose is under 50% of the NIOSH limit.')+(ok?'':' Some rows are incomplete and were skipped.')+'</p>',s)}
+$('#nz-add').onclick=function(){add(85,1);calc()};add(92,4);add(80,4);calc();
+function one(){var l=num('nz-l1');$('#nz-one').innerHTML=isNaN(l)?'':box(row('NIOSH allowed time',f(8/Math.pow(2,(l-85)/3),2)+' h')+row('OSHA allowed time',f(8/Math.pow(2,(l-90)/5),2)+' h'))}
+$('#nz-l1').oninput=one;one()}};
+/* ---------- HEAT ---------- */
+T.heat={name:'Heat stress',html:function(){return '<p class="n">WBGT from your thermometer readings, compared with the NIOSH limit for the metabolic rate of the work.</p><div class="g">'+sel('ht-env','Setting',[['o','Outdoors with sun'],['i','Indoors or outdoors without sun']])+fld('ht-db','Dry-bulb air temp (°C)',34)+fld('ht-nw','Natural wet-bulb temp (°C)',27)+fld('ht-gl','Globe temp (°C)',45)+sel('ht-wl','Work intensity',[['115','Resting, 115 W'],['180','Light, 180 W'],['300','Moderate, 300 W'],['415','Heavy, 415 W'],['520','Very heavy, 520 W'],['c','Custom (enter W below)']])+fld('ht-m','Custom metabolic rate (W)',250)+sel('ht-ac','Workers',[['a','Acclimatized (REL)'],['u','Not acclimatized (RAL)']])+'</div><div id="ht-out"></div>'},
+init:function(){function c(){var db=num('ht-db'),nw=num('ht-nw'),g=num('ht-gl'),M=$('#ht-wl').value=='c'?num('ht-m'):parseFloat($('#ht-wl').value);if([db,nw,g,M].some(isNaN)||M<=0)return;
+var out=$('#ht-env').value=='o',w=out?.7*nw+.2*g+.1*db:.7*nw+.3*g,lim=$('#ht-ac').value=='a'?56.7-11.5*Math.log10(M):59.9-14.1*Math.log10(M),d=lim-w;
+$('#ht-out').innerHTML=box(row('WBGT',f(w,1)+' °C')+row($('#ht-ac').value=='a'?'NIOSH REL for this workload':'NIOSH RAL for this workload',f(lim,1)+' °C')+row('Margin',(d>=0?'+':'')+f(d,1)+' °C')+'<p>'+(d>=0?'Below the limit. Keep water, shade and symptom checks in place.':d>-3?'Above the limit: use work/rest cycles, more rest in shade, cooling and water, and watch for heat illness.':'Well above the limit: reduce or stop heavy work, use scheduled rest in a cool place, and supervise closely.')+'</p><p class="n">Without a globe thermometer, use a local WBGT reading or forecast instead. Hot, humid, or heavily clothed conditions need extra caution.</p>',d>=0?'ok':d>-3?'wn':'ex')}
+$('#ht-wl').value='300';['ht-env','ht-db','ht-nw','ht-gl','ht-wl','ht-m','ht-ac'].forEach(function(i){$('#'+i).oninput=c;$('#'+i).onchange=c});c()}};
+/* ---------- CHEMICAL ---------- */
+T.chem={name:'Chemical exposure',html:function(){return '<p class="n">Enter the limit that applies where you work (for example OSHA PEL, ACGIH TLV or your national limit). Use the same unit for all values.</p><div class="g">'+fld('cx-oel','Occupational exposure limit (8-h TWA)',50)+'</div><div id="cx-rows"></div><button class="ab" id="cx-add">+ Add period</button><div id="cx-out"></div><h4>Mixture of substances</h4><p class="n">Each row: measured 8-h TWA and its limit. The index is the sum of ratios; above 1 means the combined limit is exceeded when effects are additive.</p><div id="mx-rows"></div><button class="ab" id="mx-add">+ Add substance</button><div id="mx-out"></div><h4>ppm ↔ mg/m³ (25 °C, 1 atm)</h4><div class="g">'+fld('cv-mw','Molecular weight (g/mol)',92.14)+fld('cv-ppm','ppm',10)+fld('cv-mg','mg/m³','')+'</div>'},
+init:function(){var rows=$('#cx-rows');function add(c,h){var d=document.createElement('div');d.className='g r';d.innerHTML='<label>Concentration<input type="number" step="any" class="cxc" value="'+c+'"></label><label>Hours<input type="number" step="any" class="cxh" value="'+h+'"></label><button class="rm">✕</button>';d.querySelector('.rm').onclick=function(){d.remove();calc()};rows.appendChild(d);d.addEventListener('input',calc)}
+function calc(){var o=num('cx-oel'),C=[].map.call(document.querySelectorAll('.cxc'),function(e){return parseFloat(e.value)}),H=[].map.call(document.querySelectorAll('.cxh'),function(e){return parseFloat(e.value)}),s=0,t=0;for(var i=0;i<C.length;i++)if(!isNaN(C[i])&&!isNaN(H[i])){s+=C[i]*H[i];t+=H[i]}
+if(isNaN(o)||o<=0||!t){$('#cx-out').innerHTML='';return}var twa=s/8,r=twa/o;
+$('#cx-out').innerHTML=box(row('8-h TWA',f(twa,3))+row('Ratio to limit',f(r,2))+row('Time entered',f(t,1)+' h')+'<p>'+(r>=1?'Exposure meets or exceeds the limit: control at source, ventilation, then respiratory protection as the last step.':r>=.5?'Above half the limit: many hygiene programmes treat this as the action level, so keep monitoring and review controls.':'Below half the limit.')+(t>8?' Shifts longer than 8 h need an adjusted limit, as the TWA assumes an 8-h day.':t<8?' Unmeasured time is counted as zero exposure.':'')+'</p>',r>=1?'ex':r>=.5?'wn':'ok')}
+$('#cx-oel').oninput=calc;$('#cx-add').onclick=function(){add(0,1);calc()};add(80,3);add(20,5);calc();
+var mx=$('#mx-rows');function madd(c,l){var d=document.createElement('div');d.className='g r';d.innerHTML='<label>TWA<input type="number" step="any" class="mxc" value="'+c+'"></label><label>Limit<input type="number" step="any" class="mxl" value="'+l+'"></label><button class="rm">✕</button>';d.querySelector('.rm').onclick=function(){d.remove();mc()};mx.appendChild(d);d.addEventListener('input',mc)}
+function mc(){var C=[].map.call(document.querySelectorAll('.mxc'),function(e){return parseFloat(e.value)}),L=[].map.call(document.querySelectorAll('.mxl'),function(e){return parseFloat(e.value)}),s=0,n=0;for(var i=0;i<C.length;i++)if(!isNaN(C[i])&&L[i]>0){s+=C[i]/L[i];n++}
+$('#mx-out').innerHTML=n?box(row('Mixture index',f(s,2))+'<p>'+(s>=1?'Index is 1 or more: combined limit exceeded.':'Index is below 1.')+'</p>',s>=1?'ex':'ok'):''}
+$('#mx-add').onclick=function(){madd(0,1);mc()};madd(40,100);madd(10,50);mc();
+function cv(src){var mw=num('cv-mw');if(!(mw>0))return;if(src=='p'){var p=num('cv-ppm');$('#cv-mg').value=isNaN(p)?'':f(p*mw/24.45,3)}else{var m=num('cv-mg');$('#cv-ppm').value=isNaN(m)?'':f(m*24.45/mw,3)}}
+$('#cv-ppm').oninput=function(){cv('p')};$('#cv-mg').oninput=function(){cv('m')};$('#cv-mw').oninput=function(){cv('p')};cv('p')}};
+/* ---------- LIFTING ---------- */
+var FM=[[.2,[1,.95,.85]],[.5,[.97,.92,.81]],[1,[.94,.88,.75]],[2,[.91,.84,.65]],[3,[.88,.79,.55]],[4,[.84,.72,.45]],[5,[.8,.6,.35]],[6,[.75,.5,.27]],[7,[.7,.42,.22]],[8,[.6,.35,.18]],[9,[.52,.3,0,.15]],[10,[.45,.26,0,.13]],[11,[.41,0,.23,0]],[12,[.37,0,.21,0]],[13,[0,.34]],[14,[0,.31]],[15,[0,.28]]];
+function fmv(F,dur,lowV){var k;if(F<=.2)k=.2;else if(F<=.5)k=.5;else if(F<=15)k=Math.ceil(F);else return 0;
+/* tables: [<=1h lowV, <=1h highV, 1-2h lowV, 1-2h highV, 2-8h lowV, 2-8h highV] */
+var tb={.2:[1,1,.95,.95,.85,.85],.5:[.97,.97,.92,.92,.81,.81],1:[.94,.94,.88,.88,.75,.75],2:[.91,.91,.84,.84,.65,.65],3:[.88,.88,.79,.79,.55,.55],4:[.84,.84,.72,.72,.45,.45],5:[.8,.8,.6,.6,.35,.35],6:[.75,.75,.5,.5,.27,.27],7:[.7,.7,.42,.42,.22,.22],8:[.6,.6,.35,.35,.18,.18],9:[.52,.52,.3,.3,0,.15],10:[.45,.45,.26,.26,0,.13],11:[.41,.41,0,.23,0,0],12:[.37,.37,0,.21,0,0],13:[0,.34,0,0,0,0],14:[0,.31,0,0,0,0],15:[0,.28,0,0,0,0]};
+return tb[k][dur*2+(lowV?0:1)]}
+T.lift={name:'Lifting (NIOSH)',html:function(){return '<p class="n">Revised NIOSH lifting equation (metric): two-handed lifting, standing, under 3 kg to about 23 kg loads, smooth lifts, reasonable floor surface.</p><div class="g">'+fld('lf-w','Load weight (kg)',15)+fld('lf-h','Horizontal hand distance from body (cm)',35)+fld('lf-v','Hand height at lift start (cm)',40)+fld('lf-d','Vertical travel distance (cm)',50)+fld('lf-a','Twisting angle (°)',0)+fld('lf-f','Lifts per minute',1)+sel('lf-t','Lifting duration',[['0','1 hour or less'],['1','More than 1, up to 2 hours'],['2','More than 2, up to 8 hours']])+sel('lf-c','Hand grip',[['g','Good (handles)'],['f','Fair'],['p','Poor (no handles)']])+'</div><div id="lf-out"></div>'},
+init:function(){function c(){var W=num('lf-w'),H=num('lf-h'),V=num('lf-v'),D=num('lf-d'),A=num('lf-a'),F=num('lf-f'),t=+$('#lf-t').value,cp=$('#lf-c').value;if([W,H,V,D,A,F].some(isNaN)||W<0){return}
+var hm=H<=25?1:H>63?0:25/H,vm=V>175?0:1-.003*Math.abs(V-75),dm=D<=25?1:D>175?0:.82+4.5/D,am=A>135?0:1-.0032*A,fm=fmv(F,t,V<75),cm=cp=='p'?.9:cp=='f'?(V<75?.95:1):1,rwl=23*hm*vm*dm*am*fm*cm,li=rwl>0?W/rwl:Infinity;
+$('#lf-out').innerHTML=box(row('Horizontal HM',f(hm))+row('Vertical VM',f(vm))+row('Distance DM',f(dm))+row('Asymmetry AM',f(am))+row('Frequency FM',f(fm))+row('Coupling CM',f(cm))+row('Recommended weight limit (RWL)',f(rwl,1)+' kg')+row('Lifting index (LI = load ÷ RWL)',isFinite(li)?f(li,2):'cannot be used')+'<p>'+(!isFinite(li)?'A task value is outside the range of the equation, so no limit can be given. Redesign the task.':li<=1?'LI is 1 or less: most healthy workers should be able to do this task.':li<=3?'LI is between 1 and 3: some workers are at increased risk of back injury. Redesign the task (bring the load closer, raise the start height, reduce twisting, lifts per minute or load).':'LI is above 3: high risk of back injury. Redesign the task.')+'</p>',!isFinite(li)||li>3?'ex':li>1?'wn':'ok')}
+document.querySelectorAll('#eoh-body input,#eoh-body select').forEach(function(e){e.oninput=c;e.onchange=c});c()}};
+/* ---------- AIR ---------- */
+function aqi(c){var B=[[0,9,0,50],[9.1,35.4,51,100],[35.5,55.4,101,150],[55.5,125.4,151,200],[125.5,225.4,201,300],[225.5,325.4,301,500]];c=Math.floor(c*10)/10;for(var i=0;i<B.length;i++)if(c<=B[i][1])return Math.round((B[i][3]-B[i][2])/(B[i][1]-B[i][0])*(c-B[i][0])+B[i][2]);return 500}
+T.air={name:'Air quality',html:function(){return '<p class="n">Compare particle levels with the WHO 2021 guidelines and estimate the dose breathed in during a period outdoors.</p><div class="g">'+fld('aq-25','PM2.5 (µg/m³)',60)+fld('aq-10','PM10 (µg/m³)',110)+sel('aq-act','Activity',[['0.5','Resting or sitting, about 0.5 m³/h'],['1.2','Light work or walking slowly, about 1.2 m³/h'],['2.5','Moderate work, about 2.5 m³/h'],['4','Heavy work or running, about 4 m³/h']])+fld('aq-h','Hours of exposure',8)+'</div><div id="aq-out"></div>'},
+init:function(){function c(){var a=num('aq-25'),b=num('aq-10'),r=parseFloat($('#aq-act').value),h=num('aq-h');if(isNaN(a)&&isNaN(b))return;var x='';if(!isNaN(a))x+=row('PM2.5 vs WHO 24-h guideline (15)',f(a/15,1)+' ×')+row('PM2.5 vs WHO annual guideline (5)',f(a/5,1)+' ×')+row('US AQI category from PM2.5',aqi(a));if(!isNaN(b))x+=row('PM10 vs WHO 24-h guideline (45)',f(b/45,1)+' ×');
+if(!isNaN(a)&&!isNaN(h))x+=row('Estimated inhaled PM2.5',f(a*r*h,0)+' µg')+row('Same time at the WHO 24-h level (15)',f(15*r*h,0)+' µg');
+$('#aq-out').innerHTML=box(x+'<p>'+(a>15||b>45?'Above WHO 24-hour guideline levels. Reduce time outdoors on heavy work, use well-fitted respirators (N95 or equivalent) for dusty tasks, and improve indoor air and cooking ventilation.':'Within WHO 24-hour guideline levels.')+'</p><p class="n">Doses are estimates for adults; breathing rate changes with age and fitness. The AQI uses the US EPA 2024 PM2.5 breakpoints for 24-h averages.</p>',a>55?'ex':a>15||b>45?'wn':'ok')}
+['aq-25','aq-10','aq-act','aq-h'].forEach(function(i){$('#'+i).oninput=c;$('#'+i).onchange=c});c()}};
+/* ---------- wiring ---------- */
+var tabs=$('#eoh-tabs'),body=$('#eoh-body'),cur=null;
+Object.keys(T).forEach(function(k){var b=document.createElement('button');b.textContent=T[k].name;b.dataset.k=k;b.onclick=function(){show(k)};tabs.appendChild(b)});
+function show(k){cur=k;[].forEach.call(tabs.children,function(b){b.classList.toggle('on',b.dataset.k==k)});body.innerHTML='<div class="pane">'+T[k].html()+'</div>';T[k].init();body.scrollTop=0}
+function open(e,k){if(e&&e.preventDefault)e.preventDefault();ov.classList.add('on');document.documentElement.style.overflow='hidden';if(k)show(k);else if(!cur)show('noise')}
+function close(){ov.classList.remove('on');document.documentElement.style.overflow=''}
+$('#eoh-x').onclick=close;document.addEventListener('keydown',function(e){if(e.key=='Escape'&&ov.classList.contains('on'))close()});
+var KEYS=[['noise','Noise'],['heat','Heat stress'],['chem','Chemical exposure'],['lift','Lifting (NIOSH)'],['air','Air quality']];
+/* top bar: Research Tool > Statistics Tool, EOH Tool > five calculators */
+var nl=document.querySelector('nav .nav-links');
+if(nl){var rt=[].filter.call(nl.children,function(li){return /Research Tool/i.test(li.textContent)})[0];var dd=rt&&rt.querySelector('.dd');
+if(dd){var li=document.createElement('li');li.className='has-sub';var a=document.createElement('a');a.href='#';a.textContent='EOH Tool';a.addEventListener('click',function(e){open(e)});li.appendChild(a);var ul=document.createElement('ul');ul.className='sub';
+KEYS.forEach(function(k){var l=document.createElement('li'),b=document.createElement('a');b.href='#';b.textContent=k[1];b.addEventListener('click',function(e){open(e,k[0])});l.appendChild(b);ul.appendChild(l)});li.appendChild(ul);dd.appendChild(li)}}
+/* left pane: Research Tool dropdown */
+var sd=document.getElementById('gh-side');
+if(sd){var g=document.createElement('details');g.className='gh-dd';g.innerHTML='<summary>Research Tool</summary>';
+var st=document.createElement('a');st.href='#';st.textContent='Statistics Tool';st.onclick=function(e){e.preventDefault();var n=document.querySelector('nav [data-biostat-open]');if(n)n.click()};g.appendChild(st);
+var e2=document.createElement('details');e2.className='gh-dd gh-in';e2.innerHTML='<summary>EOH Tool</summary>';
+KEYS.forEach(function(k){var b=document.createElement('a');b.href='#';b.textContent=k[1];b.onclick=function(e){open(e,k[0])};e2.appendChild(b)});g.appendChild(e2);
+var ac=sd.querySelector('details.gh-ac');if(ac)sd.insertBefore(g,ac);else{var sa=sd.querySelectorAll(':scope > a');sd.insertBefore(g,sa[sa.length-3]||null)}}
+window.openEOH=open;
+})();
+</script><style id="right-pane-font">
+html body .hero .hero-about-panel .hero-about-text{font-size:.96rem!important;line-height:1.65!important}
+html body .hero .hero-about-panel .hero-about-label{font-size:1.15rem!important}
+html body .hero .hero-about-panel .hero-about-text.ha-tagline{font-size:clamp(1.3rem,1.9vw,1.85rem)!important;line-height:1.2!important}
+</style>
+<style id="side-photo-size">html body #gh-side #gh-photo{width:175px!important;height:175px!important}</style>
 </body></html>
