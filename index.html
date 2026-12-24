@@ -46714,4 +46714,76 @@ window.openEOH=open;
 </script>
 
 <script>document.addEventListener('keydown',function(e){if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;var b=document.getElementById('nav-search');if(b){e.preventDefault();b.click();}});</script>
+<script id="gh-home-link">
+(function(){
+var url='https://www.prasannaghimire.com/';
+document.querySelectorAll('#gh-side #gh-photo, #gh-side > b').forEach(function(el){
+  el.style.cursor='pointer';el.tabIndex=0;el.setAttribute('role','link');el.title='prasannaghimire.com';
+  function go(){window.location.href=url;}
+  el.addEventListener('click',go);
+  el.addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+});
+})();
+</script>
+<style id="studios-group-css">
+#studios-group{display:flex;flex-direction:column;align-items:center;gap:.2rem}
+html body nav .nav-tools #studios-group>span{font:700 1.05rem/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#1f2328!important;-webkit-text-fill-color:#1f2328!important;display:block!important}
+#studios-group>div{display:flex;gap:.4rem}
+html[data-theme="dark"] body nav .nav-tools #studios-group>span{color:#e6edf3!important;-webkit-text-fill-color:#e6edf3!important}
+</style>
+<script id="studios-group-js">
+(function(){
+var r=document.getElementById('studio-btn'),s=document.getElementById('stats-studio-btn');
+if(!r||!s)return;
+var g=document.createElement('div');g.id='studios-group';g.innerHTML='<span>Studios</span><div></div>';
+r.parentNode.insertBefore(g,r);
+[[r,'Radiology'],[s,'Statistics']].forEach(function(x){var t=x[0].querySelector('span');if(t)t.textContent=x[1];g.lastChild.appendChild(x[0])});
+})();
+</script>
+<style id="pub-fix-css">
+html body #publications button.pub-filter.active.active,html body #publications button.pub-yr-chip.active.active,html body #publications button.pub-filter.active.active *,html body #publications button.pub-yr-chip.active.active *{background:#0b2f5b!important;border-color:#0b2f5b!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+@media screen{
+#pub-grid .pub-card.q-shut{display:none!important}
+#pub-grid .pub-qhead{cursor:pointer}
+#pub-grid .pub-qhead::before{content:"\25B8";display:inline-block;width:1.2em}
+#pub-grid .pub-qhead[aria-expanded="true"]::before{content:"\25BE"}
+#publications .q-off{display:none!important}
+}
+</style>
+<script id="pub-fix-js">
+(function(){
+var grid=document.getElementById('pub-grid');if(!grid)return;
+var open={},heads=[].slice.call(grid.querySelectorAll('.pub-qhead')),more=document.querySelector('#publications .pub-more');
+function filtered(){
+  var q=document.querySelector('#pub-quart button.active'),y=document.querySelector('#pub-years .pub-yr-chip.active'),
+      f=document.querySelectorAll('.pub-filter'),s=document.getElementById('pub-q');
+  return (q&&q.dataset.q!=='all')||(y&&y.dataset.yr!=='all')||(f[0]&&!f[0].classList.contains('active'))||(s&&s.value.trim()!=='');
+}
+function sync(){
+  var all=filtered(),key=-1;
+  [].forEach.call(grid.children,function(el){
+    if(el.classList.contains('pub-qhead')){key=heads.indexOf(el);el.setAttribute('aria-expanded',!!(all||open[key]));}
+    else if(el.classList.contains('pub-card'))el.classList.toggle('q-shut',!(all||open[key]));
+  });
+  if(more)more.classList.toggle('q-off',!open[heads.length-1]);
+  var t=[].filter.call(document.querySelectorAll('#publications div,#publications p'),function(e){return /^\s*Showing \d+ of \d+/.test(e.textContent)&&e.children.length<4;})[0];
+  if(t)t.classList.toggle('q-off',!all&&!heads.some(function(h,i){return open[i];}));
+}
+heads.forEach(function(h,i){
+  h.tabIndex=0;h.setAttribute('role','button');
+  function flip(){if(filtered())return;open[i]=!open[i];sync();}
+  h.addEventListener('click',flip);
+  h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
+});
+function later(){setTimeout(sync,0);}
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('.pub-item');
+  if(a){var c=document.getElementById('pub-'+a.dataset.i);if(c){for(var p=c;p&&heads.indexOf(p)<0;p=p.previousElementSibling);if(p)open[heads.indexOf(p)]=true;sync();}}
+  later();
+},true);
+document.addEventListener('input',later,true);
+document.addEventListener('keydown',later,true);
+sync();
+})();
+</script>
 </body></html>
